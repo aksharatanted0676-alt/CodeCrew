@@ -2,7 +2,7 @@ export const challenges = {
   python: [
     {
       id: "py-1",
-      room: "Reactor",
+      room: "reactor",
       title: "The Python Spark",
       description: "Initialize the core reactor. Print 'Reactor Online' to the console.",
       type: "code",
@@ -15,7 +15,7 @@ export const challenges = {
     },
     {
       id: "py-2",
-      room: "Cafeteria",
+      room: "cafeteria",
       title: "Hungry Loops",
       description: "The crew is hungry. Create a list named 'menu' with 'pizza' and 'burger'.",
       type: "code",
@@ -28,7 +28,7 @@ export const challenges = {
     },
     {
       id: "py-3",
-      room: "Navigation",
+      room: "nav",
       title: "Star Chart",
       description: "What is the result of 10 // 3 in Python?",
       type: "mcq",
@@ -41,7 +41,7 @@ export const challenges = {
     },
     {
       id: "py-4",
-      room: "Shields",
+      room: "shields",
       title: "Energy Shield",
       description: "Fix the syntax: if energy = 100: print('Shields Up')",
       type: "debug",
@@ -54,7 +54,7 @@ export const challenges = {
     },
     {
       id: "py-5",
-      room: "Admin",
+      room: "admin",
       title: "Security Override",
       description: "Concatenate 'Access' and 'Granted' with a space in between.",
       type: "code",
@@ -69,7 +69,7 @@ export const challenges = {
   javascript: [
     {
       id: "js-1",
-      room: "Electrical",
+      room: "electrical",
       title: "Circuit Breaker",
       description: "Log 'Power Restored' to the console.",
       type: "code",
@@ -82,7 +82,7 @@ export const challenges = {
     },
     {
       id: "js-2",
-      room: "Storage",
+      room: "storage",
       title: "Inventory Check",
       description: "Create a constant 'items' set to 5.",
       type: "code",
@@ -95,7 +95,7 @@ export const challenges = {
     },
     {
       id: "js-3",
-      room: "Comms",
+      room: "comms",
       title: "Signal Signal",
       description: "Which keyword is used to define a function in JS?",
       type: "mcq",
@@ -103,6 +103,51 @@ export const challenges = {
       correctAnswer: "function",
       hints: ["It's the full word."],
       xpReward: 50,
+      difficulty: "Beginner",
+      connections: []
+    }
+  ],
+  java: [
+    {
+      id: "java-1",
+      room: "reactor",
+      title: "Java Core",
+      description: "Print 'System Online' in Java.",
+      type: "code",
+      starterCode: "System.out.println(",
+      correctAnswer: "System.out.println('System Online')",
+      hints: ["Don't forget the semicolon if needed, but here just complete the call."],
+      xpReward: 100,
+      difficulty: "Beginner",
+      connections: []
+    }
+  ],
+  cpp: [
+    {
+      id: "cpp-1",
+      room: "weapons",
+      title: "Heavy Artillery",
+      description: "Output 'Target Locked' using cout.",
+      type: "code",
+      starterCode: "cout << ",
+      correctAnswer: "cout << 'Target Locked' << endl;",
+      hints: ["Use << operators."],
+      xpReward: 100,
+      difficulty: "Beginner",
+      connections: []
+    }
+  ],
+  html: [
+    {
+      id: "html-1",
+      room: "cafeteria",
+      title: "Menu Structure",
+      description: "Create an <h1> tag with text 'Menu'.",
+      type: "code",
+      starterCode: "",
+      correctAnswer: "<h1>Menu</h1>",
+      hints: ["Tags start with < and end with >."],
+      xpReward: 100,
       difficulty: "Beginner",
       connections: []
     }

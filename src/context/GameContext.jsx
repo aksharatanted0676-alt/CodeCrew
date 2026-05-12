@@ -16,7 +16,7 @@ export const GameProvider = ({ children }) => {
         javascript: ['js-1'],
         java: ['java-1'],
         cpp: ['cpp-1'],
-        htmlcss: ['html-1'],
+        html: ['html-1'],
         c: ['c-1'],
         kotlin: ['kotlin-1'],
         go: ['go-1']

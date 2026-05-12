@@ -14,7 +14,8 @@ export default function ShipMap({ language, challenges }) {
   const completedIds = progress.completedRooms[language] || [];
 
   const getChallengeForRoom = (roomId) => {
-    return challenges.find((c) => c.room.toLowerCase() === roomId.toLowerCase());
+    if (!challenges || !Array.isArray(challenges)) return null;
+    return challenges.find((c) => c.room.toLowerCase() === roomId.toLowerCase() || c.id.toLowerCase().includes(roomId.toLowerCase()));
   };
 
   useEffect(() => {
