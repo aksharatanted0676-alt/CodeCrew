@@ -13,7 +13,6 @@ export default function Dashboard() {
   const { progress, completeRoom, addXP } = useGame();
   const [user, setUser] = useState(() => getCurrentUser());
   
-  // Sync active page with URL
   const activePage = useMemo(() => {
     const path = location.pathname.split("/")[1];
     return ["mcq", "levels", "flashcards", "daily", "notes", "certs", "profile"].includes(path) ? path : "dashboard";
@@ -26,7 +25,7 @@ export default function Dashboard() {
   }, [activePage]);
   
   // MCQ BATTLE STATE
-  const [mcqState, setMcqState] = useState("config"); // "config" | "running" | "results"
+  const [mcqState, setMcqState] = useState("config"); 
   const [mcqConfig, setMcqConfig] = useState({ lang: "python", diff: "easy", count: 5 });
   const [currentMCQIndex, setCurrentMCQIndex] = useState(0);
   const [mcqScore, setMcqScore] = useState(0);
@@ -48,18 +47,18 @@ export default function Dashboard() {
   const [noteTitle, setNoteTitle] = useState("");
   const [noteBody, setNoteBody] = useState("");
   const [notes, setNotes] = useState(user?.notes || []);
+  const [editingNoteIndex, setEditingNoteIndex] = useState(null);
 
   // Audio refs
   const correctSound = useRef(new Audio("https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3"));
   const wrongSound = useRef(new Audio("https://assets.mixkit.co/active_storage/sfx/2017/2017-preview.mp3"));
 
   useEffect(() => {
-    // Pick a random MCQ for daily
     if (!dailyMCQ) {
       const langs = Object.keys(mcqData);
       const randLang = langs[Math.floor(Math.random() * langs.length)];
       const randDiff = ["easy", "medium"][Math.floor(Math.random() * 2)];
-      const qs = mcqData[randLang][randDiff];
+      const qs = mcqData[randLang]?.[randDiff] || mcqData.python.easy;
       setDailyMCQ(qs[Math.floor(Math.random() * qs.length)]);
     }
   }, []);
@@ -67,25 +66,35 @@ export default function Dashboard() {
   if (!user) return null;
 
   const playSound = (type) => {
-    if (type === "correct") {
-      correctSound.current.currentTime = 0;
-      correctSound.current.play();
-    } else {
-      wrongSound.current.currentTime = 0;
-      wrongSound.current.play();
-    }
+    try {
+      if (type === "correct") {
+        correctSound.current.currentTime = 0;
+        correctSound.current.play();
+      } else {
+        wrongSound.current.currentTime = 0;
+        wrongSound.current.play();
+      }
+    } catch(e) { console.log("Audio play blocked"); }
   };
 
   const startBattle = () => {
-    const available = mcqData[mcqConfig.lang]?.[mcqConfig.diff] || [];
+    const langKey = mcqConfig.lang;
+    const diffKey = mcqConfig.diff;
+    const available = mcqData[langKey]?.[diffKey] || [];
+    
+    if (available.length === 0) {
+      alert("No questions available for this selection yet!");
+      return;
+    }
+
     const shuffled = [...available].sort(() => 0.5 - Math.random()).slice(0, mcqConfig.count);
     setMcqQuestions(shuffled);
     setCurrentMCQIndex(0);
     setMcqScore(0);
     setMcqStreak(0);
-    setMcqState("running");
     setIsAnswered(false);
     setSelectedOpt(null);
+    setMcqState("running");
   };
 
   const handleMcqAnswer = (opt) => {
@@ -110,96 +119,85 @@ export default function Dashboard() {
       setSelectedOpt(null);
     } else {
       setMcqState("results");
-      const xpEarned = mcqScore * (mcqConfig.diff === "hard" ? 20 : mcqConfig.diff === "medium" ? 15 : 10);
+      const xpEarned = mcqScore * (mcqConfig.diff === "hard" ? 20 : 10);
       addXP(xpEarned);
     }
   };
 
-  const handleNavToMap = (langId) => {
-    navigate(`/levels/${langId}`);
+  const handleSaveNote = () => {
+    if (!noteTitle) return;
+    let updatedNotes;
+    if (editingNoteIndex !== null) {
+      updatedNotes = [...notes];
+      updatedNotes[editingNoteIndex] = { ...updatedNotes[editingNoteIndex], title: noteTitle, body: noteBody, date: new Date().toISOString() };
+      setEditingNoteIndex(null);
+    } else {
+      updatedNotes = [{ title: noteTitle, body: noteBody, date: new Date().toISOString() }, ...notes];
+    }
+    setNotes(updatedNotes);
+    setNoteTitle("");
+    setNoteBody("");
+    upsertUser({ ...user, notes: updatedNotes });
   };
 
-  const countDone = () => {
-    return Object.values(progress.completedRooms).reduce((a, b) => a + (b?.length || 0), 0);
+  const deleteNote = (index) => {
+    const updated = notes.filter((_, i) => i !== index);
+    setNotes(updated);
+    upsertUser({ ...user, notes: updated });
   };
 
   const statCards = [
     { l: "TOTAL XP", v: progress.xp, i: "⚡", c: "cyan" },
-    { l: "STREAK", v: `${progress.streak} DAYS`, i: "🔥", c: "orange" },
-    { l: "RANK LVL", v: progress.level, i: "⭐", c: "yellow" },
-    { l: "LEVELS DONE", v: countDone(), i: "🗺️", c: "green" }
+    { l: "STREAK", v: progress.streak, i: "🔥", c: "orange" },
+    { l: "RANK LVL", v: progress.level, i: "📊", c: "yellow" },
+    { l: "LEVELS DONE", v: Object.values(progress.completedRooms).reduce((a, b) => a + (b?.length || 0), 0), i: "🗺️", c: "green" }
   ];
 
   return (
     <div className="main-content-wrapper">
       {/* DASHBOARD PAGE */}
       <div className={`page ${activePage === "dashboard" ? "active" : ""}`} id="page-dashboard">
-        <div className="dash-hero">
-          <div className="dash-hero-main">
-            <div className="dash-eyebrow">WELCOME BACK,</div>
-            <div className="dash-hero-name" id="wName">{user.username.toUpperCase()}</div>
-            <div className="dash-level-badge" id="levelBadge">LEVEL {progress.level} • SPACE CADET</div>
-          </div>
-          <div className="dash-hero-progress">
-            <div className="dash-xp-row">
-              <span className="dash-xp-label">XP PROGRESS</span>
-              <span className="dash-xp-value" id="xpSummary">{progress.xp % 500} / 500 XP</span>
-            </div>
-            <div className="dash-xp-track">
-              <div className="dash-xp-fill" id="xpTrackFill" style={{ width: `${(progress.xp % 500) / 5}%` }}></div>
-            </div>
-          </div>
+        <div className="dash-v2-header">
+           <div className="dash-v2-welcome">
+              <div className="v2-eyebrow">WELCOME BACK,</div>
+              <div className="v2-name">{user.username.toUpperCase()}</div>
+              <div className="v2-badge">LEVEL {progress.level} • SPACE CADET</div>
+           </div>
+           <div className="dash-v2-xp">
+              <div className="v2-xp-label">XP PROGRESS <span>{progress.xp % 500} / 500 XP</span></div>
+              <div className="v2-xp-bar"><div className="v2-xp-fill" style={{ width: `${(progress.xp % 500) / 5}%` }}></div></div>
+           </div>
         </div>
 
-        <div className="stat-grid" id="statGrid">
+        <div className="stat-grid v2-stat-grid">
           {statCards.map((s, i) => (
-            <div className="stat-card" key={i}>
-              <div className="stat-icon" style={{ color: `var(--${s.c})` }}>{s.i}</div>
-              <div className="stat-val">{s.v}</div>
-              <div className="stat-lbl">{s.l}</div>
+            <div className="stat-card v2-card" key={i}>
+              <div className="v2-card-icon">{s.i}</div>
+              <div className="v2-card-val">{s.v}</div>
+              <div className="v2-card-lbl">{s.l}</div>
             </div>
           ))}
         </div>
 
-        <div className="today-mission">
-          <div className="today-mission-title">⚡ TODAY'S MISSION</div>
-          <div className="today-mission-text" id="dailyQuick">Complete today's challenge!</div>
-          <button className="btn-p today-mission-btn" onClick={() => navigate("/daily")}>GO TO DAILY →</button>
+        <div className="v2-mission-banner">
+           <div className="v2-mission-content">
+              <div className="v2-mission-title">⚡ TODAY'S MISSION</div>
+              <div className="v2-mission-subtitle">✨ Challenge awaiting — keep your streak!</div>
+              <button className="v2-mission-btn" onClick={() => navigate("/daily")}>GO TO DAILY →</button>
+           </div>
         </div>
 
-        <div className="sec-title">LANGUAGE <span>MISSIONS</span></div>
-        <div className="lang-grid" id="dashLangs">
-          {LANGUAGES.map((l) => {
-            const done = (progress.completedRooms[l.slug] || []).length;
-            const total = challenges[l.slug]?.length || 50;
-            const perc = (done / total) * 100;
-            return (
-              <div className="lang-card" key={l.slug} onClick={() => handleNavToMap(l.slug)}>
-                <div className="lang-card-hdr">
-                  <span className="lang-card-icon">{l.emoji}</span>
-                  <span className="lang-card-name">{l.name}</span>
-                </div>
-                <div className="lang-card-prog">
-                  <div className="lang-card-bar">
-                    <div className="lang-card-fill" style={{ width: `${perc}%`, background: l.color }}></div>
-                  </div>
-                  <div className="lang-card-meta">{done}/{total} ROOMS</div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="card-box" style={{ marginTop: "1.3rem" }}>
-          <div className="sec-title" style={{ marginBottom: ".65rem" }}>STREAK CALENDAR</div>
-          <div className="streak-cal" id="streakCal">
-            {Array.from({ length: 7 }).map((_, i) => (
-              <div key={i} className={`cal-day ${i < progress.streak ? "active" : ""}`}>
-                <div className="cal-date">{new Date(Date.now() - (6 - i) * 86400000).getDate()}</div>
-                <div className="cal-dot"></div>
+        <div className="sec-title v2-sec-title">LANGUAGE <span>MISSIONS</span></div>
+        <div className="lang-grid v2-lang-grid">
+          {LANGUAGES.map((l) => (
+              <div className="lang-card v2-lang-card" key={l.slug} onClick={() => navigate(`/levels/${l.slug}`)}>
+                <div className="v2-locked-badge">LOCKED</div>
+                <div className="v2-lang-icon">{l.emoji}</div>
+                <div className="v2-lang-name">{l.name}</div>
+                <div className="v2-lang-status">LOCKED</div>
+                <div className="v2-lang-lock">🔓</div>
               </div>
             ))}
-          </div>
         </div>
       </div>
 
@@ -214,21 +212,13 @@ export default function Dashboard() {
                  <div className="card-box cfg-panel">
                    <div className="cfg-group">
                      <label className="cfg-label">LANGUAGE</label>
-                     <select 
-                       className="sel" 
-                       value={mcqConfig.lang} 
-                       onChange={e => setMcqConfig({...mcqConfig, lang: e.target.value})}
-                     >
+                     <select className="sel" value={mcqConfig.lang} onChange={e => setMcqConfig({...mcqConfig, lang: e.target.value})}>
                        {LANGUAGES.map(l => <option key={l.slug} value={l.slug}>{l.emoji} {l.name}</option>)}
                      </select>
                    </div>
                    <div className="cfg-group">
                      <label className="cfg-label">DIFFICULTY</label>
-                     <select 
-                       className="sel" 
-                       value={mcqConfig.diff} 
-                       onChange={e => setMcqConfig({...mcqConfig, diff: e.target.value})}
-                     >
+                     <select className="sel" value={mcqConfig.diff} onChange={e => setMcqConfig({...mcqConfig, diff: e.target.value})}>
                        <option value="easy">🟢 Easy</option>
                        <option value="medium">🟡 Medium</option>
                        <option value="hard">🔴 Hard</option>
@@ -238,19 +228,11 @@ export default function Dashboard() {
                      <label className="cfg-label">NUMBER OF QUESTIONS</label>
                      <div className="num-row">
                        {[5, 10, 15, 20, 40].map(n => (
-                         <button 
-                           key={n} 
-                           className={`num-chip ${mcqConfig.count === n ? 'active' : ''}`}
-                           onClick={() => setMcqConfig({...mcqConfig, count: n})}
-                         >
-                           {n}
-                         </button>
+                         <button key={n} className={`num-chip ${mcqConfig.count === n ? 'active' : ''}`} onClick={() => setMcqConfig({...mcqConfig, count: n})}>{n}</button>
                        ))}
                      </div>
                    </div>
-                   <button className="btn-p" style={{ width: '100%', marginTop: '1rem' }} onClick={startBattle}>
-                     ▶ START BATTLE
-                   </button>
+                   <button className="btn-p" style={{ width: '100%', marginTop: '1rem' }} onClick={startBattle}>▶ START BATTLE</button>
                  </div>
 
                  <div className="card-box mission-tips">
@@ -263,40 +245,19 @@ export default function Dashboard() {
                  </div>
 
                  <div className="battle-snapshot">
-                   <div className="snap-card">
-                     <div className="snap-val">{progress.xp}</div>
-                     <div className="snap-lbl">TOTAL XP</div>
-                   </div>
-                   <div className="snap-card">
-                     <div className="snap-val">{mcqStreak}</div>
-                     <div className="snap-lbl">STREAK</div>
-                   </div>
-                   <div className="snap-card">
-                     <div className="snap-val">{progress.level}</div>
-                     <div className="snap-lbl">RANK LVL</div>
-                   </div>
+                   <div className="snap-card"><div className="snap-val">{progress.xp}</div><div className="snap-lbl">TOTAL XP</div></div>
+                   <div className="snap-card"><div className="snap-val">{mcqStreak}</div><div className="snap-lbl">STREAK</div></div>
+                   <div className="snap-card"><div className="snap-val">{progress.level}</div><div className="snap-lbl">RANK LVL</div></div>
                  </div>
                </div>
 
                <div className="mcq-side">
                  <div className="card-box briefing-card">
                    <div className="mcq-side-title">BATTLE BRIEFING</div>
-                   <div className="brief-row">
-                     <span>LANGUAGE</span>
-                     <span>{LANGUAGES.find(l => l.slug === mcqConfig.lang)?.emoji} {mcqConfig.lang.toUpperCase()}</span>
-                   </div>
-                   <div className="brief-row">
-                     <span>DIFFICULTY</span>
-                     <span className={`diff-${mcqConfig.diff}`}>{mcqConfig.diff.toUpperCase()}</span>
-                   </div>
-                   <div className="brief-row">
-                     <span>QUESTIONS</span>
-                     <span>🚀 {mcqConfig.count}</span>
-                   </div>
-                   <div className="brief-row">
-                     <span>XP REWARD</span>
-                     <span>UP TO {mcqConfig.count * (mcqConfig.diff === "hard" ? 20 : 10)} XP</span>
-                   </div>
+                   <div className="brief-row"><span>LANGUAGE</span><span>{LANGUAGES.find(l => l.slug === mcqConfig.lang)?.emoji} {mcqConfig.lang.toUpperCase()}</span></div>
+                   <div className="brief-row"><span>DIFFICULTY</span><span className={`diff-${mcqConfig.diff}`}>{mcqConfig.diff.toUpperCase()}</span></div>
+                   <div className="brief-row"><span>QUESTIONS</span><span>🚀 {mcqConfig.count}</span></div>
+                   <div className="brief-row"><span>XP REWARD</span><span>UP TO {mcqConfig.count * (mcqConfig.diff === "hard" ? 20 : 10)} XP</span></div>
                  </div>
                  <div className="card-box best-run">
                    <div className="mcq-side-title">BEST RUN</div>
@@ -315,25 +276,16 @@ export default function Dashboard() {
                </div>
                <div className="arena-body">
                  <div className="q-tag">{mcqConfig.lang.toUpperCase()} • {mcqConfig.diff.toUpperCase()}</div>
-                 <div className="q-text">{mcqQuestions[currentMCQIndex].q}</div>
+                 <div className="q-text">{mcqQuestions[currentMCQIndex]?.q}</div>
                  <div className="q-options">
-                   {mcqQuestions[currentMCQIndex].o.map((opt, i) => (
-                     <button 
-                       key={i} 
-                       className={`opt-btn ${selectedOpt === opt ? (opt === mcqQuestions[currentMCQIndex].a ? 'correct' : 'wrong') : ''} ${isAnswered && opt === mcqQuestions[currentMCQIndex].a ? 'correct' : ''}`}
-                       onClick={() => handleMcqAnswer(opt)}
-                       disabled={isAnswered}
-                     >
-                       {opt}
-                     </button>
+                   {mcqQuestions[currentMCQIndex]?.o.map((opt, i) => (
+                     <button key={i} className={`opt-btn ${selectedOpt === opt ? (opt === mcqQuestions[currentMCQIndex].a ? 'correct' : 'wrong') : ''} ${isAnswered && opt === mcqQuestions[currentMCQIndex].a ? 'correct' : ''}`} onClick={() => handleMcqAnswer(opt)} disabled={isAnswered}>{opt}</button>
                    ))}
                  </div>
                  {isAnswered && (
                    <div className="explanation-box">
-                     <p>{mcqQuestions[currentMCQIndex].e}</p>
-                     <button className="btn-p" onClick={nextMCQ}>
-                       {currentMCQIndex + 1 === mcqQuestions.length ? 'FINISH' : 'NEXT QUESTION →'}
-                     </button>
+                     <p>{mcqQuestions[currentMCQIndex]?.e}</p>
+                     <button className="btn-p" onClick={nextMCQ}>{currentMCQIndex + 1 === mcqQuestions.length ? 'FINISH' : 'NEXT QUESTION →'}</button>
                    </div>
                  )}
                </div>
@@ -357,7 +309,7 @@ export default function Dashboard() {
           <div className="sec-title">🗺️ MISSION <span>MAPS</span></div>
           <div className="lang-grid">
             {LANGUAGES.map((l) => (
-              <div className="lang-card" key={l.slug} onClick={() => handleNavToMap(l.slug)}>
+              <div className="lang-card" key={l.slug} onClick={() => navigate(`/levels/${l.slug}`)}>
                 <div className="lang-card-hdr">
                   <span className="lang-card-icon">{l.emoji}</span>
                   <div className="lang-info">
@@ -376,45 +328,28 @@ export default function Dashboard() {
       {activePage === "flashcards" && (
         <div className="page active" id="page-flashcards">
           <div className="sec-title">🃏 KNOWLEDGE <span>FLASHCARDS</span></div>
-          
           <div className="fc-header">
-            <select 
-              className="sel fc-lang-sel" 
-              value={fcLang} 
-              onChange={e => { setFcLang(e.target.value); setFcIndex(0); setFcFlipped(false); }}
-            >
+            <select className="sel fc-lang-sel" value={fcLang} onChange={e => { setFcLang(e.target.value); setFcIndex(0); setFcFlipped(false); }}>
               {LANGUAGES.map(l => <option key={l.slug} value={l.slug}>{l.emoji} {l.name}</option>)}
             </select>
           </div>
-
           <div className="flashcard-container">
             <div className={`flashcard ${fcFlipped ? 'flipped' : ''}`} onClick={() => setFcFlipped(!fcFlipped)}>
               <div className="fc-front">
                 <div className="fc-icon">💡</div>
-                <div className="fc-text">{flashcardData[fcLang][fcIndex].q}</div>
+                <div className="fc-text">{flashcardData[fcLang]?.[fcIndex]?.q || "No data"}</div>
                 <div className="fc-hint">Click to flip for answer</div>
               </div>
               <div className="fc-back">
                 <div className="fc-icon">✅</div>
-                <div className="fc-text">{flashcardData[fcLang][fcIndex].a}</div>
+                <div className="fc-text">{flashcardData[fcLang]?.[fcIndex]?.a || "No data"}</div>
                 <div className="fc-hint">Click to see question</div>
               </div>
             </div>
             <div className="fc-controls">
-              <button 
-                className="btn-out" 
-                onClick={() => { setFcIndex(prev => Math.max(0, prev - 1)); setFcFlipped(false); }}
-                disabled={fcIndex === 0}
-              >
-                PREV
-              </button>
-              <span className="fc-counter">{fcIndex + 1} / {flashcardData[fcLang].length}</span>
-              <button 
-                className="btn-p" 
-                onClick={() => { setFcIndex(prev => (prev + 1) % flashcardData[fcLang].length); setFcFlipped(false); }}
-              >
-                NEXT CARD
-              </button>
+              <button className="btn-out" onClick={() => { setFcIndex(prev => Math.max(0, prev - 1)); setFcFlipped(false); }} disabled={fcIndex === 0}>PREV</button>
+              <span className="fc-counter">{fcIndex + 1} / {flashcardData[fcLang]?.length || 0}</span>
+              <button className="btn-p" onClick={() => { setFcIndex(prev => (prev + 1) % flashcardData[fcLang].length); setFcFlipped(false); }}>NEXT CARD</button>
             </div>
           </div>
         </div>
@@ -424,15 +359,6 @@ export default function Dashboard() {
       {activePage === "daily" && (
         <div className="page active" id="page-daily">
           <div className="sec-title">📅 DAILY <span>CHALLENGE</span></div>
-          
-          <div className="daily-streak-header">
-             <div className="streak-big">
-                <span className="s-icon">🔥</span>
-                <span className="s-num">{progress.streak}</span>
-                <span className="s-label">DAY STREAK</span>
-             </div>
-          </div>
-
           <div className="card-box daily-mission-box">
             <div className="daily-status-badge">{dailyAnswered ? "COMPLETED" : "AVAILABLE"}</div>
             {dailyMCQ && (
@@ -440,32 +366,15 @@ export default function Dashboard() {
                 <div className="daily-icon">🛸</div>
                 <h3 className="daily-q-title">MISSION OF THE DAY</h3>
                 <p className="daily-q-desc">{dailyMCQ.q}</p>
+                <div className="daily-loading-bar">
+                   <div className="daily-loading-fill" style={{ width: dailyAnswered ? '100%' : '30%' }}></div>
+                </div>
                 <div className="q-options" style={{ marginTop: '1.5rem' }}>
                    {dailyMCQ.o.map((opt, i) => (
-                     <button 
-                       key={i} 
-                       className={`opt-btn ${dailyAnswered ? (opt === dailyMCQ.a ? 'correct' : '') : ''}`}
-                       onClick={() => {
-                         if (dailyAnswered) return;
-                         setDailyAnswered(true);
-                         if (opt === dailyMCQ.a) {
-                           playSound("correct");
-                           addXP(50);
-                         } else {
-                           playSound("wrong");
-                         }
-                       }}
-                       disabled={dailyAnswered}
-                     >
-                       {opt}
-                     </button>
+                     <button key={i} className={`opt-btn ${dailyAnswered ? (opt === dailyMCQ.a ? 'correct' : '') : ''}`} onClick={() => { if (dailyAnswered) return; setDailyAnswered(true); if (opt === dailyMCQ.a) { playSound("correct"); addXP(50); } else { playSound("wrong"); } }} disabled={dailyAnswered}>{opt}</button>
                    ))}
                 </div>
-                {dailyAnswered && (
-                  <div className="daily-footer" style={{ marginTop: '2rem' }}>
-                    <p style={{ color: 'var(--green)', fontFamily: 'Share Tech Mono' }}>XP Earned: +50! See you tomorrow, Cadet.</p>
-                  </div>
-                )}
+                {dailyAnswered && <div className="daily-footer" style={{ marginTop: '2rem' }}><p style={{ color: 'var(--green)', fontFamily: 'Share Tech Mono' }}>XP Earned: +50! See you tomorrow, Cadet.</p></div>}
               </div>
             )}
           </div>
@@ -477,42 +386,25 @@ export default function Dashboard() {
         <div className="page active" id="page-notes">
           <div className="notes-header">
             <div className="sec-title">📝 MY <span>NOTES</span></div>
-            <button className="btn-p" onClick={() => {
-              if(!noteTitle) return;
-              const newNote = { title: noteTitle, body: noteBody, date: new Date().toISOString() };
-              const updatedNotes = [newNote, ...notes];
-              setNotes(updatedNotes);
-              setNoteTitle("");
-              setNoteBody("");
-              upsertUser({ ...user, notes: updatedNotes });
-            }}>SAVE NOTE</button>
+            <button className="btn-p" onClick={handleSaveNote}>{editingNoteIndex !== null ? "UPDATE NOTE" : "SAVE NOTE"}</button>
           </div>
           <div className="notes-layout">
             <div className="notes-sidebar">
-              {notes.length === 0 ? (
-                <div className="empty-notes">No notes yet...</div>
-              ) : (
+              {notes.length === 0 ? <div className="empty-notes">No notes yet...</div> : 
                 notes.map((n, i) => (
-                  <div key={i} className="note-card" onClick={() => { setNoteTitle(n.title); setNoteBody(n.body); }}>
-                    <div className="nc-title">{n.title}</div>
-                    <div className="nc-date">{new Date(n.date).toLocaleDateString()}</div>
+                  <div key={i} className="note-card-item">
+                     <div className="note-card" onClick={() => { setNoteTitle(n.title); setNoteBody(n.body); setEditingNoteIndex(i); }}>
+                       <div className="nc-title">{n.title}</div>
+                       <div className="nc-date">{new Date(n.date).toLocaleDateString()}</div>
+                     </div>
+                     <button className="note-del-btn" onClick={() => deleteNote(i)}>🗑️</button>
                   </div>
                 ))
-              )}
+              }
             </div>
             <div className="note-editor-main">
-              <input 
-                className="note-input-title" 
-                placeholder="NOTE TITLE..." 
-                value={noteTitle} 
-                onChange={e => setNoteTitle(e.target.value)} 
-              />
-              <textarea 
-                className="note-input-body" 
-                placeholder="Start typing your mission log..." 
-                value={noteBody} 
-                onChange={e => setNoteBody(e.target.value)} 
-              />
+              <input className="note-input-title" placeholder="NOTE TITLE..." value={noteTitle} onChange={e => setNoteTitle(e.target.value)} />
+              <textarea className="note-input-body" placeholder="Start typing your mission log..." value={noteBody} onChange={e => setNoteBody(e.target.value)} />
             </div>
           </div>
         </div>
@@ -527,7 +419,6 @@ export default function Dashboard() {
               const done = (progress.completedRooms[l.slug] || []).length;
               const total = challenges[l.slug]?.length || 1;
               const isCertified = done >= total && total > 0;
-              
               return (
                 <div className={`cert-card ${isCertified ? 'unlocked' : 'locked'}`} key={l.slug}>
                   <div className="cert-seal">{isCertified ? '🏆' : '🔒'}</div>
@@ -541,6 +432,7 @@ export default function Dashboard() {
         </div>
       )}
 
+      {/* PROFILE PAGE */}
       {activePage === "profile" && (
         <div className="page active" id="page-profile">
           <div className="sec-title">👤 MY <span>PROFILE</span></div>
