@@ -187,18 +187,11 @@ function showNotif(msg, id = 'notif') {
     setTimeout(() => el.classList.remove('show'), 3000);
 }
 
-// ── Check login state (for index.html nav) ──
-// Keep the explicit LOGIN / SIGN UP buttons defined in HTML so they are
-// always visible on the landing page. This hook is left here in case we
-// want to add subtle state-aware tweaks in future (e.g. greeting text),
-// but it intentionally avoids replacing the CTA with a DASHBOARD button.
 function checkLoginNav() {
     // no-op: nav buttons are static on the landing page
 }
 
-/* =============================================
-   SHARED SOUND ENGINE
-   ============================================= */
+/*SHARED SOUND ENGINE */
 
 let _AC = null;
 function _getAC() {
