@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeCrew - Space Station</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
+
+</head>
+
+<body>
+  <div id="scanline"
+    style="position:fixed;top:0;left:0;width:100%;height:4px;background:linear-gradient(transparent,rgba(0,180,216,.06),transparent);animation:scanline 6s linear infinite;pointer-events:none;z-index:9998;">
+  </div>
+  <canvas id="spaceParticles" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.4;"></canvas>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sb-logo">
+      <div id="sbCrew" style="width:32px;height:38px;flex-shrink:0"></div>
+      <div class="sb-logo-txt">CODE<b>CREW</b></div>
+    </div>
+    <div class="sb-user">
+      <div class="sb-avatar" id="sbAvatar"></div>
+      <div style="flex:1;min-width:0">
+        <span class="sb-uname" id="sbName">CREWMATE</span>
+        <span class="sb-xp" id="sbXP">0 XP</span>
+        <div class="xp-bar">
+          <div class="xp-fill" id="xpFill" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-nav">
+      <span class="sb-lbl">MAIN</span>
+      <button class="nav-btn active" data-page="dashboard"><span class="ni">🏠</span>DASHBOARD</button>
+      <button class="nav-btn" data-page="mcq"> <span class="ni">❓</span>MCQ BATTLE</button>
+      <button class="nav-btn" data-page="levels"> <span class="ni">🗺️</span>LEVEL MAP</button>
+      <button class="nav-btn" data-page="flashcards"><span class="ni">⚡</span>FLASHCARDS</button>
+      <span class="sb-lbl">PROGRESS</span>
+      <button class="nav-btn" data-page="daily"> <span class="ni">📅</span>DAILY CHALLENGE</button>
+      <button class="nav-btn" data-page="notes"> <span class="ni">📝</span>MY NOTES</button>
+      <button class="nav-btn" data-page="certs"> <span class="ni">🏆</span>CERTIFICATES</button>
+      <button class="nav-btn" data-page="profile"> <span class="ni">👤</span>PROFILE</button>
+      <span class="sb-lbl">ACCOUNT</span>
+      <button class="nav-btn" onclick="logout()"><span class="ni">🚪</span>LOGOUT</button>
+    </div>
+  </nav>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="tb-title" id="tbTitle">DASHBOARD</div>
+    <div class="tb-right">
+      <div class="streak-pill" id="streakPill">🔥 0 DAYS</div>
+      <div id="tbXP"
+        style="padding:.26rem .65rem;background:rgba(0,180,216,.08);border:1px solid var(--cyan);border-radius:6px;font-family:'Share Tech Mono';font-size:.72rem;color:var(--cyan);">
+        ⚡ 0 XP</div>
+      <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme"></button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="dash-hero">
+        <div class="dash-hero-main">
+          <div class="dash-eyebrow">WELCOME BACK,</div>
+          <div class="dash-hero-name" id="wName">CREWMATE</div>
+          <div class="dash-level-badge" id="levelBadge">LEVEL 1 • SPACE CADET</div>
+        </div>
+        <div class="dash-hero-progress">
+          <div class="dash-xp-row">
+            <span class="dash-xp-label">XP PROGRESS</span>
+            <span class="dash-xp-value" id="xpSummary">0 / 500 XP</span>
+          </div>
+          <div class="dash-xp-track">
+            <div class="dash-xp-fill" id="xpTrackFill"></div>
+          </div>
+        </div>
+      </div>
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="today-mission">
+        <div class="today-mission-title">⚡ TODAY'S MISSION</div>
+        <div class="today-mission-text" id="dailyQuick">Complete today's challenge!</div>
+        <button class="btn-p today-mission-btn" onclick="nav('daily')">GO TO DAILY →</button>
+      </div>
+      <div class="sec-title">LANGUAGE <span>MISSIONS</span></div>
+      <div class="lang-grid" id="dashLangs"></div>
+      <div class="card-box" style="margin-top:1.3rem">
+        <div class="sec-title" style="margin-bottom:.65rem">STREAK CALENDAR</div>
+        <div class="streak-cal" id="streakCal"></div>
+      </div>
+    </div>
+
+    <!-- MCQ BATTLE -->
+    <div class="page" id="page-mcq">
+      <div class="sec-title">⚔️ MCQ <span>BATTLE</span></div>
+      <div class="mcq-layout">
+        <div class="mcq-main">
+          <div class="mcq-cfg" id="mcqCfg">
+            <div class="cfg-row">
+              <div class="cfg-col">
+                <span class="cfg-lbl">LANGUAGE</span>
+                <select class="sel" id="mcqLang">
+                  <option value="python">🐍 Python</option>
+                  <option value="javascript">⚡ JavaScript</option>
+                  <option value="java">☕ Java</option>
+                  <option value="cpp">⚙️ C++</option>
+                  <option value="html">🎨 HTML/CSS</option>
+                  <option value="c">🔧 C Language</option>
+                  <option value="kotlin">🤖 Kotlin</option>
+                  <option value="go">🐹 Go</option>
+                </select>
+              </div>
+              <div class="cfg-col">
+                <span class="cfg-lbl">DIFFICULTY</span>
+                <select class="sel" id="mcqDiff">
+                  <option value="easy">🟢 Easy</option>
+                  <option value="medium">🟡 Medium</option>
+                  <option value="hard">🔴 Hard</option>
+                  <option value="mixed">🌀 Mixed</option>
+                </select>
+              </div>
+            </div>
+            <span class="cfg-lbl">NUMBER OF QUESTIONS</span>
+            <div class="num-row" id="numRow">
+              <button class="num-chip active" data-n="5">5</button>
+              <button class="num-chip" data-n="10">10</button>
+              <button class="num-chip" data-n="15">15</button>
+              <button class="num-chip" data-n="20">20</button>
+              <button class="num-chip" data-n="40">40</button>
+            </div>
+            <button class="btn-p" onclick="startMCQ()">▶ START BATTLE</button>
+          </div>
+
+          <div class="card-box mcq-tips" id="mcqTips">
+            <div class="mcq-side-title">MISSION TIPS</div>
+            <ul class="mcq-tip-list">
+              <li><b>Speed matters</b> — harder questions have shorter timers.</li>
+              <li><b>Mixed mode</b> is best for XP farming and real interview variety.</li>
+              <li><b>Read first, then answer</b> — avoid losing points to rushed clicks.</li>
+            </ul>
+          </div>
+
+          <div class="card-box mcq-snapshot" id="mcqSnap">
+            <div class="mcq-side-title">BATTLE SNAPSHOT</div>
+            <div class="mcq-snap-grid">
+              <div class="mcq-snap-item">
+                <div class="mcq-snap-val" id="mcqSnapXP">0</div>
+                <div class="mcq-snap-lbl">TOTAL XP</div>
+              </div>
+              <div class="mcq-snap-item">
+                <div class="mcq-snap-val" id="mcqSnapStreak">0</div>
+                <div class="mcq-snap-lbl">STREAK</div>
+              </div>
+              <div class="mcq-snap-item">
+                <div class="mcq-snap-val" id="mcqSnapLvl">1</div>
+                <div class="mcq-snap-lbl">RANK LVL</div>
+              </div>
+            </div>
+            <div class="mcq-snap-note" id="mcqSnapNote">Aim for 80%+ to earn XP fast and keep your momentum.</div>
+          </div>
+
+          <div class="mcq-arena" id="mcqArena">
+            <div class="mcq-hdr">
+              <div>
+                <div class="mcq-ctr" id="mcqCtr">Q 1/10</div>
+                <div class="mcq-sc" id="mcqSc">SCORE: 0</div>
+              </div>
+              <div class="mcq-tmr" id="mcqTmr">30s</div>
+              <button class="btn-p btn-red" style="padding:.5rem 1rem;font-size:.48rem" onclick="endMCQ()">QUIT</button>
+            </div>
+            <div class="mcq-prog">
+              <div class="mcq-prog-f" id="mcqProgF" style="width:0%"></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:.65rem;margin-bottom:.9rem">
+              <span class="diff-tag d-easy" id="dTag">EASY</span>
+              <span style="font-family:'Share Tech Mono';font-size:.76rem;color:var(--grey)" id="langTag">PYTHON</span>
+            </div>
+            <div class="mcq-q" id="mcqQ">Loading...</div>
+            <div class="mcq-opts" id="mcqOpts"></div>
+            <div class="mcq-explain" id="mcqEx"></div>
+            <div class="mcq-next"><button class="btn-p" onclick="nextQ()">NEXT QUESTION →</button></div>
+          </div>
+
+          <div class="mcq-results" id="mcqRes">
+            <div style="font-size:3.2rem;margin-bottom:.75rem">🏆</div>
+            <div class="res-score" id="resScore">0/0</div>
+            <div class="res-msg" id="resMsg"></div>
+            <div class="res-xp" id="resXP"></div>
+            <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+              <button class="btn-p" onclick="resetMCQ()">PLAY AGAIN ↺</button>
+              <button class="btn-out" onclick="nav('dashboard')">DASHBOARD</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="mcq-side">
+          <div class="card-box mcq-side-card">
+            <div class="mcq-side-title">BATTLE BRIEFING</div>
+            <div class="mcq-side-row"><span class="mcq-side-k">LANGUAGE</span><span class="mcq-side-v"
+                id="mcqMetaLang">—</span></div>
+            <div class="mcq-side-row"><span class="mcq-side-k">DIFFICULTY</span><span class="mcq-side-v"
+                id="mcqMetaDiff">—</span></div>
+            <div class="mcq-side-row"><span class="mcq-side-k">QUESTIONS</span><span class="mcq-side-v"
+                id="mcqMetaNum">—</span></div>
+            <div class="mcq-side-row"><span class="mcq-side-k">TIME / Q</span><span class="mcq-side-v"
+                id="mcqMetaTime">—</span></div>
+            <div class="mcq-side-row"><span class="mcq-side-k">XP REWARD</span><span class="mcq-side-v"
+                id="mcqMetaXP">—</span></div>
+            <div class="mcq-side-note">Tip: Win fast, learn faster. Aim for 80%+ to build momentum.</div>
+          </div>
+
+          <div class="card-box mcq-side-card">
+            <div class="mcq-side-title">BEST RUN</div>
+            <div class="mcq-best" id="mcqBest">No runs yet. Start your first battle.</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- LEVEL MAP -->
+    <div class="page" id="page-levels">
+      <div
+        style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;margin-bottom:1rem;">
+        <div class="sec-title" style="margin-bottom:0">🗺️ LEVEL <span>MAP</span></div>
+        <div style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;">
+          <select class="sel" id="lvlLang" style="width:auto" onchange="renderMap()">
+            <option value="python">🐍 Python</option>
+            <option value="javascript">⚡ JavaScript</option>
+            <option value="java">☕ Java</option>
+            <option value="cpp">⚙️ C++</option>
+            <option value="html">🎨 HTML/CSS</option>
+            <option value="c">🔧 C Language</option>
+            <option value="kotlin">🤖 Kotlin</option>
+            <option value="go">🐹 Go</option>
+          </select>
+          <span style="font-family:'Share Tech Mono';font-size:.68rem;color:var(--grey)" id="lvlProg">0 / 50 done</span>
+        </div>
+      </div>
+      <div
+        style="display:flex;gap:1.2rem;font-family:'Share Tech Mono';font-size:.68rem;margin-bottom:.8rem;flex-wrap:wrap;">
+        <span><span style="color:var(--cyan)">●</span> Open</span>
+        <span><span style="color:var(--green)">●</span> Completed</span>
+        <span><span style="color:var(--grey)">●</span> Locked</span>
+        <span style="color:var(--yellow)">⚡ Click a room to enter!</span>
+      </div>
+      <div id="shipMapWrap"
+        style="position:relative;width:100%;overflow:hidden;border-radius:14px;border:1px solid var(--border);">
+        <div id="shipMap"
+          style="position:absolute;left:0;top:0;width:860px;height:580px;background:#04080f;overflow:hidden;border-radius:14px;">
+          <canvas id="starCanvas"
+            style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+          <svg id="shipSVG" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;"
+            viewBox="0 0 860 580" preserveAspectRatio="xMidYMid meet"></svg>
+          <div id="shipRooms" style="position:absolute;inset:0;z-index:2;"></div>
+          <div id="shipCrew"
+            style="position:absolute;z-index:10;pointer-events:none;transition:left 2s ease,top 2s ease;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLASHCARDS -->
+    <div class="page" id="page-flashcards">
+      <div class="sec-title">⚡ <span>FLASHCARDS</span></div>
+      <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem">
+        <select class="sel" style="width:auto" id="flashLang" onchange="loadFlash()">
+          <option value="python">🐍 Python</option>
+          <option value="javascript">⚡ JavaScript</option>
+          <option value="java">☕ Java</option>
+          <option value="cpp">⚙️ C++</option>
+          <option value="html">🎨 HTML/CSS</option>
+          <option value="c">🔧 C Language</option>
+          <option value="kotlin">🤖 Kotlin</option>
+          <option value="go">🐹 Go</option>
+        </select>
+        <span style="font-family:'Share Tech Mono';font-size:.72rem;color:var(--grey)">👆 Click card to flip!</span>
+      </div>
+      <div class="flash-nav">
+        <button class="btn-out" onclick="prevFlash()">◀ PREV</button>
+        <span class="flash-ctr" id="flashCtr">1 / 12</span>
+        <button class="btn-out" onclick="nextFlash()">NEXT ▶</button>
+      </div>
+      <div class="card-scene" onclick="flipCard()">
+        <div class="card-3d" id="flashCard">
+          <div class="card-face c-front">
+            <div class="c-q" id="cQ">Loading...</div>
+            <div class="c-hint">👆 Click to reveal answer</div>
+          </div>
+          <div class="card-face c-back">
+            <div class="c-a" id="cA">Answer</div>
+          </div>
+        </div>
+      </div>
+      <div class="flash-actions">
+        <button class="rate-btn r-know" onclick="rateCard(true)">✓ GOT IT</button>
+        <button class="rate-btn r-again" onclick="rateCard(false)">✗ AGAIN</button>
+      </div>
+      <div class="card-box">
+        <div style="font-family:'Press Start 2P';font-size:.38rem;color:var(--grey);margin-bottom:.65rem">DECK PROGRESS
+        </div>
+        <div class="flash-dots" id="flashDots"></div>
+      </div>
+    </div>
+
+    <!-- DAILY CHALLENGE -->
+    <div class="page" id="page-daily">
+      <div class="sec-title">📅 DAILY <span>CHALLENGE</span></div>
+      <div class="daily-hero">
+        <div class="d-badge">⚠ EMERGENCY MISSION</div>
+        <div class="d-cdown">Resets in: <span id="dCdown" style="color:var(--yellow)">00:00:00</span></div>
+        <div class="d-q" id="dailyQ">Loading challenge...</div>
+        <div class="d-opts" id="dailyOpts"></div>
+        <div id="dailyFb"
+          style="display:none;margin-top:.85rem;padding:.85rem;border-radius:8px;font-family:'Share Tech Mono';font-size:.76rem;line-height:1.8">
+        </div>
+      </div>
+      <div class="card-box">
+        <div class="sec-title" style="margin-bottom:.45rem">🔥 STREAK</div>
+        <div style="font-family:'Share Tech Mono';font-size:1.35rem;color:var(--green)" id="streakNum">0 Days</div>
+        <div style="font-family:'Share Tech Mono';font-size:.68rem;color:var(--grey);margin-bottom:.75rem">Complete
+          daily challenges every day!</div>
+        <div class="streak-cal" id="dailyCal"></div>
+      </div>
+    </div>
+
+    <!-- NOTES -->
+    <div class="page" id="page-notes">
+      <div
+        style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem;flex-wrap:wrap;gap:.55rem">
+        <div class="sec-title" style="margin-bottom:0">📝 MY <span>NOTES</span></div>
+        <button class="btn-p" onclick="newNote()">+ NEW NOTE</button>
+      </div>
+      <div class="notes-wrap">
+        <div class="notes-list" id="notesList">
+          <div
+            style="font-family:'Share Tech Mono';font-size:.82rem;color:var(--grey);text-align:center;margin-top:2rem">
+            No notes yet.</div>
+        </div>
+        <div class="note-ed">
+          <input class="nt-title" id="ntTitle" placeholder="NOTE TITLE..." oninput="schedSave()">
+          <textarea class="nt-body" id="ntBody" placeholder="Write your notes here... ✍️"
+            oninput="schedSave()"></textarea>
+          <div class="note-foot">
+            <button class="btn-out"
+              style="border-color:var(--red);color:var(--red);font-size:.46rem;padding:.52rem .9rem"
+              onclick="deleteNote()">🗑 DELETE</button>
+            <span style="font-family:'Share Tech Mono';font-size:.74rem;color:var(--grey)" id="saveLbl">Auto-saved
+              ✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CERTIFICATES -->
+    <div class="page" id="page-certs">
+      <div class="sec-title">🏆 <span>CERTIFICATES</span></div>
+      <p style="font-family:'Share Tech Mono';font-size:.72rem;color:var(--grey);margin-bottom:1.3rem">Complete MCQs and
+        levels in each language to earn certificates!</p>
+      <div class="cert-grid" id="certGrid"></div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="page" id="page-profile">
+      <div class="sec-title">👤 MY <span>PROFILE</span></div>
+      <div class="prof-hero">
+        <div id="profAvatar" style="width:88px;height:106px;flex-shrink:0"></div>
+        <div>
+          <div style="font-family:'Press Start 2P';font-size:1.1rem;color:var(--cyan);margin-bottom:.45rem"
+            id="profName">CREWMATE</div>
+          <div style="font-family:'Share Tech Mono';font-size:.82rem;color:var(--grey);margin-bottom:.22rem"
+            id="profJoined">Joined: Recently</div>
+          <div style="font-family:'Share Tech Mono';font-size:.86rem;color:var(--yellow)" id="profLevel">Level 1</div>
+          <div style="margin-top:.75rem">
+            <span
+              style="padding:.3rem .82rem;background:rgba(0,180,216,.12);border:1px solid var(--cyan);border-radius:999px;font-family:'Press Start 2P';font-size:.38rem;color:var(--cyan);letter-spacing:.08em">🚀
+              SPACE CREWMATE</span>
+          </div>
+        </div>
+      </div>
+      <div class="prof-stats" id="profStats"></div>
+      <div class="card-box">
+        <div class="sec-title" style="margin-bottom:.65rem">CHANGE AVATAR</div>
+        <div class="av-picker" id="avPicker"></div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+
+  <!-- PUZZLE MODAL -->
+  <div class="overlay" id="pzOverlay">
+    <div class="pz-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.9rem">
+        <div>
+          <div class="pz-tag" id="pzTag">PYTHON • LEVEL 1</div>
+          <div class="pz-title" id="pzTitle">Loading...</div>
+        </div>
+        <button class="btn-p btn-red" style="padding:.4rem .85rem;font-size:.34rem;flex-shrink:0;margin-left:1rem"
+          onclick="closePuzzle()">✕ CLOSE</button>
+      </div>
+      <div class="pz-desc" id="pzDesc"></div>
+      <label
+        style="font-family:'Press Start 2P';font-size:.36rem;color:var(--grey);display:block;margin-bottom:.38rem">YOUR
+        ANSWER:</label>
+      <textarea class="code-inp" id="pzAns" placeholder="Write your answer or code here..."></textarea>
+      <div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:.4rem">
+        <button class="hint-btn" onclick="showHint()">💡 HINT</button>
+        <button class="btn-p" style="font-size:.4rem;padding:.52rem 1.1rem" onclick="submitPuzzle()">✓ SUBMIT</button>
+      </div>
+      <div class="hint-box" id="hintBox"></div>
+      <div class="pz-fb" id="pzFb"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Done!</div>
+
+  <!-- Shared utilities -->
+  <script src="script.js"></script>
+  <script src="dashboard.js"></script>
+
+</body>
+
+</html>

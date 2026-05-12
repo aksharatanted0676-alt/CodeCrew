@@ -1,0 +1,51 @@
+@keyframes crewBob {
+
+    0%,
+    100% {
+        transform: translateY(0)
+    }
+
+    50% {
+        transform: translateY(-8px)
+    }
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1
+    }
+
+    50% {
+        opacity: 0
+    }
+}
+
+@keyframes scanline {
+    0% {
+        transform: translateY(-100%)
+    }
+
+    100% {
+        transform: translateY(100vh)
+    }
+}
+
+#aiLoadBar {
+    animation: loadPulse 2s ease-in-out infinite;
+}
+
+@keyframes loadPulse {
+    0% {
+        width: 10%
+    }
+
+    50% {
+        width: 80%
+    }
+
+    100% {
+        width: 95%
+    }
+}

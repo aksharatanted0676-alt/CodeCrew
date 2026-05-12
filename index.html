@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeCrew - Programming Logic Puzzles</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Stars -->
+  <div class="stars" id="stars"></div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <!--crewmate svg-->
+      <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="30" rx="32" ry="28" fill="#c51111" />
+        <ellipse cx="50" cy="26" rx="22" ry="16" fill="#6cc8e8" opacity=".9" />
+        <ellipse cx="50" cy="70" rx="36" ry="40" fill="#c51111" />
+        <rect x="76" y="50" width="18" height="30" rx="8" fill="#9a0d0d" />
+        <rect x="28" y="100" width="17" height="18" rx="7" fill="#9a0d0d" />
+        <rect x="55" y="100" width="17" height="18" rx="7" fill="#9a0d0d" />
+      </svg>
+      <div class="logo-text">CODE<span>CREW</span><br><small style="font-size:.45rem;color:var(--grey);">LOGIC
+          PUZZLES</small></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#hero">HOME</a></li>
+      <li><a href="#languages">LANGUAGES</a></li>
+      <li><a href="#about-video">ABOUT</a></li>
+      <li><a href="#ready">CONTACT</a></li>
+    </ul>
+    <div class="nav-btns">
+      <!-- LOGIN: go straight to username/password form -->
+      <a href="auth.html" class="btn-ghost">LOGIN</a>
+      <!-- SIGN UP: launch full onboarding story/tutorial flow -->
+      <a href="auth.html?signup=true" class="btn-solid">SIGN UP</a>
+    </div>
+  </nav>
+
+  <!-- SECTION 1: HERO -->
+  <section id="hero">
+    <div id="crewmates-hero"></div>
+    <div class="vent-circle" style="bottom:60px;left:120px;"></div>
+    <div class="vent-circle" style="top:100px;right:80px;animation-delay:1.5s;border-color:var(--red);"></div>
+    <div id="meteors"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">🚀 SEASON 1 NOW LIVE</div>
+      <h1 class="hero-title">
+        <span class="highlight">CODE</span> YOUR WAY<br>
+        THROUGH THE<br>
+        <span class="danger">IMPOSTOR'S</span> MAZE
+      </h1>
+      <p class="hero-sub">Turn coding practice into competitive missions.<br>Outsmart buggy impostors, climb the ranks,
+        and become the most trusted crewmate in the codebase.</p>
+      <div class="hero-btns">
+        <a href="auth.html?signup=true" class="btn-main">▶ GET STARTED</a>
+        <a href="#about-video" class="btn-main red">⚡ HOW IT WORKS</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: LANGUAGES -->
+  <section id="languages">
+    <div class="section-header fade-in">
+      <span class="section-tag">◈ SELECT YOUR MISSION</span>
+      <h2 class="section-title">CHOOSE YOUR<br><span style="color:var(--cyan)">PROGRAMMING LANGUAGE</span></h2>
+      <p class="section-desc">Each language is a unique planet. Explore, learn, and conquer.</p>
+    </div>
+
+    <div class="filter-bar fade-in">
+      <button class="filter-btn active" onclick="filterCards('all')">ALL</button>
+      <button class="filter-btn" onclick="filterCards('beginner')">BEGINNER</button>
+      <button class="filter-btn" onclick="filterCards('intermediate')">INTERMEDIATE</button>
+      <button class="filter-btn" onclick="filterCards('advanced')">ADVANCED</button>
+      <button class="filter-btn" onclick="filterCards('web')">WEB DEV</button>
+      <button class="filter-btn" onclick="filterCards('systems')">SYSTEMS</button>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+  </section>
+
+  <!-- SECTION 3: ABOUT VIDEO -->
+  <section id="about-video">
+    <div class="video-section-inner fade-in">
+      <span class="section-tag">◈ MISSION BRIEFING</span>
+      <h2 class="section-title" style="margin-bottom:2rem">SEE <span style="color:var(--cyan)">CODECREW</span> IN ACTION
+      </h2>
+      <div class="video-preview" id="mainVideoBox">
+        <div
+          style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(0,180,216,0.03) 60px,rgba(0,180,216,0.03) 61px);pointer-events:none;">
+        </div>
+        <button class="play-btn-big" onclick="openSiteTour()">
+          <svg viewBox="0 0 24 24">
+            <polygon points="5,3 19,12 5,21" />
+          </svg>
+        </button>
+        <p style="font-family:'Press Start 2P';font-size:.55rem;color:var(--grey);">CLICK TO WATCH INTRO</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: READY TO GROW -->
+  <section id="ready">
+    <div id="ready-bg"></div>
+    <div class="ready-content fade-in">
+      <p
+        style="font-family:'Share Tech Mono';color:var(--yellow);font-size:.9rem;margin-bottom:1rem;letter-spacing:3px;">
+        ⚠ EMERGENCY MEETING ⚠</p>
+      <h2 class="ready-title">READY TO<br>LEVEL UP?</h2>
+      <p class="ready-sub">Join 50,000+ crewmates already coding their way to mastery.<br>Your mission starts now. Don't
+        be sus — start learning!</p>
+      <div style="display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;">
+        <a href="auth.html?signup=true" class="btn-main">🚀 JOIN THE CREW</a>
+        <a href="#languages" class="btn-main red">📋 VIEW MISSIONS</a>
+      </div>
+      <div style="margin-top:3rem;display:flex;gap:3rem;justify-content:center;flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <div style="font-family:'Press Start 2P';font-size:1.5rem;color:var(--cyan)" class="count"
+            data-target="50000">0</div>
+          <div style="font-family:'Share Tech Mono';color:var(--grey);font-size:.7rem;margin-top:.3rem">CREWMATES</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Press Start 2P';font-size:1.5rem;color:var(--yellow)" class="count" data-target="8">0
+          </div>
+          <div style="font-family:'Share Tech Mono';color:var(--grey);font-size:.7rem;margin-top:.3rem">LANGUAGES</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Press Start 2P';font-size:1.5rem;color:var(--red)" class="count" data-target="400">0
+          </div>
+          <div style="font-family:'Share Tech Mono';color:var(--grey);font-size:.7rem;margin-top:.3rem">PUZZLES</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Press Start 2P';font-size:1.5rem;color:var(--green)" class="count" data-target="95">0
+          </div>
+          <div style="font-family:'Share Tech Mono';color:var(--grey);font-size:.7rem;margin-top:.3rem">% SUCCESS RATE
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo-text" style="font-family:'Press Start 2P';margin-bottom:.8rem;font-size:.65rem;">CODE<span
+            style="color:var(--red)">CREW</span></div>
+        <p>Your favorite among-us style<br>programming learning platform.<br>Learn. Code. Survive. 🚀</p>
+      </div>
+      <div class="footer-col">
+        <h4>MISSIONS</h4>
+        <ul>
+          <li><a href="auth.html">Python Planet</a></li>
+          <li><a href="auth.html">JS Galaxy</a></li>
+          <li><a href="auth.html">Java Station</a></li>
+          <li><a href="auth.html">C++ Sector</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>FEATURES</h4>
+        <ul>
+          <li><a href="auth.html">MCQ Battles</a></li>
+          <li><a href="auth.html">Level Map</a></li>
+          <li><a href="auth.html">Flashcards</a></li>
+          <li><a href="auth.html">Certificates</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>SUPPORT</h4>
+        <ul>
+          <li><a href="#">Discord Server</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 CodeCrew. Made with <span>♥</span>.</p>
+      <p>Inspired by Among Us. Not affiliated with InnerSloth.</p>
+    </div>
+  </footer>
+
+  <!-- VIDEO MODAL -->
+  <div class="modal-overlay" id="videoModal">
+    <div class="modal-box" id="aiModalBox"
+      style="max-width:700px;width:95%;padding:0;overflow:hidden;border:2px solid var(--cyan);box-shadow:0 0 60px rgba(56,254,220,.25);">
+      <!-- Header bar -->
+      <div
+        style="background:linear-gradient(90deg,#0a0f1e,#060a14);padding:1rem 1.4rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(56,254,220,.2);">
+        <div style="display:flex;align-items:center;gap:.8rem;">
+          <div id="aiCrewHead" style="width:36px;height:36px;"></div>
+          <div>
+            <div style="font-family:'Press Start 2P';font-size:.5rem;color:var(--cyan);">CAPTAIN CODEC</div>
+            <div style="font-family:'Share Tech Mono';font-size:.6rem;color:var(--grey);margin-top:.2rem;">AI MISSION
+              BRIEFING</div>
+          </div>
+        </div>
+        <button class="modal-close" onclick="closeModal()"
+          style="position:static;background:rgba(197,17,17,.15);border:1px solid #c51111;color:#c51111;padding:.4rem .8rem;font-size:.5rem;">✕
+          CLOSE</button>
+      </div>
+
+      <!-- Stage: space scene -->
+      <div id="aiStage"
+        style="position:relative;background:radial-gradient(ellipse at 50% 30%,#0d1a2e 0%,#060a14 70%);min-height:340px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
+        <!-- Stars -->
+        <div id="aiStars" style="position:absolute;inset:0;pointer-events:none;"></div>
+        <!-- Planet deco -->
+        <div
+          style="position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#1a3a6a,#060a14);border:2px solid rgba(56,254,220,.15);opacity:.5;pointer-events:none;">
+        </div>
+        <div
+          style="position:absolute;left:-20px;bottom:-20px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#3a1a6a,#060a14);border:2px solid rgba(197,17,17,.15);opacity:.4;pointer-events:none;">
+        </div>
+
+        <!-- Loading state -->
+        <div id="aiLoading" style="text-align:center;z-index:2;">
+          <div id="aiLoadCrew"
+            style="margin:0 auto 1rem;display:inline-block;animation:crewBob 1s ease-in-out infinite;"></div>
+          <div style="font-family:'Press Start 2P';font-size:.55rem;color:var(--cyan);" id="aiLoadText">CONNECTING TO
+            AI...</div>
+          <div
+            style="width:200px;height:4px;background:#0d1a2e;border:1px solid var(--cyan);border-radius:4px;margin:1rem auto 0;overflow:hidden;">
+            <div id="aiLoadBar"
+              style="height:100%;background:var(--cyan);width:0%;transition:width .3s;border-radius:4px;"></div>
+          </div>
+        </div>
+
+        <!-- Presentation state (hidden until AI responds) -->
+        <div id="aiPresentation" style="display:none;z-index:2;width:100%;padding:1.5rem;">
+          <div style="display:flex;gap:1.5rem;align-items:flex-start;">
+            <!-- Crewmate presenter -->
+            <div style="flex-shrink:0;text-align:center;">
+              <div id="aiPresentCrew" style="animation:crewBob 2s ease-in-out infinite;"></div>
+              <div id="aiSpeakerName"
+                style="font-family:'Share Tech Mono';font-size:.55rem;color:var(--cyan);margin-top:.4rem;white-space:nowrap;">
+              </div>
+            </div>
+            <!-- Speech bubble + content -->
+            <div style="flex:1;min-width:0;">
+              <div
+                style="background:rgba(10,15,30,.9);border:1px solid rgba(56,254,220,.3);border-radius:12px;padding:1.2rem;position:relative;">
+                <!-- Speech pointer -->
+                <div
+                  style="position:absolute;left:-10px;top:20px;width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-right:10px solid rgba(56,254,220,.3);">
+                </div>
+                <div id="aiSectionLabel"
+                  style="font-family:'Press Start 2P';font-size:.45rem;color:var(--yellow);margin-bottom:.7rem;letter-spacing:.05em;">
+                </div>
+                <div id="aiTextDisplay"
+                  style="font-family:'Share Tech Mono';font-size:.72rem;line-height:1.7;color:#e0e8ff;min-height:80px;">
+                </div>
+                <span id="aiCursor"
+                  style="display:inline-block;width:2px;height:1em;background:var(--cyan);animation:blink 0.7s infinite;vertical-align:middle;margin-left:2px;"></span>
+              </div>
+              <!-- Section nav dots -->
+              <div id="aiDots" style="display:flex;gap:.5rem;margin-top:.8rem;justify-content:center;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer controls -->
+      <div id="aiControls"
+        style="display:none;background:#060a14;padding:.8rem 1.4rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(56,254,220,.15);">
+        <div style="display:flex;gap:.5rem;">
+          <button onclick="aiPrev()" id="aiPrevBtn"
+            style="font-family:'Press Start 2P';font-size:.45rem;padding:.5rem .9rem;background:transparent;border:1px solid rgba(56,254,220,.3);color:var(--cyan);cursor:pointer;border-radius:6px;transition:all .2s;"
+            onmouseenter="this.style.background='rgba(56,254,220,.1)'"
+            onmouseleave="this.style.background='transparent'">◀ PREV</button>
+          <button onclick="aiNext()" id="aiNextBtn"
+            style="font-family:'Press Start 2P';font-size:.45rem;padding:.5rem .9rem;background:var(--cyan);border:1px solid var(--cyan);color:#060a14;cursor:pointer;border-radius:6px;transition:all .2s;"
+            onmouseenter="this.style.opacity='.8'" onmouseleave="this.style.opacity='1'">NEXT ▶</button>
+        </div>
+        <div id="aiProgress" style="font-family:'Share Tech Mono';font-size:.65rem;color:var(--grey);"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="notif" id="notif">✓ READY FOR TAKEOFF!</div>
+
+  <!-- Shared utilities -->
+  <script src="script.js"></script>
+  <script src="index.js"></script>
+
+</body>
+
+</html>
