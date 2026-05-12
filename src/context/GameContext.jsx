@@ -26,7 +26,7 @@ export const GameProvider = ({ children }) => {
         javascript: [],
         java: [],
         cpp: [],
-        htmlcss: [],
+        html: [],
         c: [],
         kotlin: [],
         go: []
@@ -83,6 +83,14 @@ export const GameProvider = ({ children }) => {
     });
   };
 
+  const addXP = (amount) => {
+    setProgress(prev => {
+      const totalXp = prev.xp + amount;
+      const newLevel = Math.floor(totalXp / 1000) + 1;
+      return { ...prev, xp: totalXp, level: newLevel };
+    });
+  };
+
   const toggleSound = () => {
     setProgress(prev => ({ ...prev, soundEnabled: !prev.soundEnabled }));
   };
@@ -100,7 +108,7 @@ export const GameProvider = ({ children }) => {
   };
 
   return (
-    <GameContext.Provider value={{ progress, completeRoom, toggleSound, playSound }}>
+    <GameContext.Provider value={{ progress, completeRoom, addXP, toggleSound, playSound }}>
       {children}
     </GameContext.Provider>
   );

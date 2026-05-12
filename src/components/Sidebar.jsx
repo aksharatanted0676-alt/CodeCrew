@@ -62,8 +62,8 @@ export default function Sidebar({ user, activeKey, onSelect, onLogout }) {
         </button>
         <span className="sb-lbl">PROGRESS</span>
         <button
-          className={`nav-btn ${activeKey === "daily" ? "active" : ""}`}
-          onClick={() => onSelect("daily")}
+          className={`nav-btn ${activeKey === "daily-challenge" ? "active" : ""}`}
+          onClick={() => onSelect("daily-challenge")}
         >
           <span className="ni">📅</span>DAILY CHALLENGE
         </button>

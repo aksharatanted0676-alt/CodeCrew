@@ -128,7 +128,7 @@ export default function ShipMap({ language, challenges }) {
                    {isUnlocked ? (
                      <>
                         <div className="v3-room-name">{room.name.toUpperCase()}</div>
-                        <div className="v3-room-stats">0/5 done</div>
+                        <div className="v3-room-stats">{isCompleted ? "1/1" : "0/1"} done</div>
                         <div className="v3-room-dots">
                            <div className="v3-dot active"></div>
                            <div className="v3-dot"></div>

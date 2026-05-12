@@ -151,5 +151,50 @@ export const challenges = {
       difficulty: "Beginner",
       connections: []
     }
+  ],
+  c: [
+    {
+      id: "c-1",
+      room: "reactor",
+      title: "C Core",
+      description: "Return 0 from the main function.",
+      type: "code",
+      starterCode: "int main() {\n  return \n}",
+      correctAnswer: "int main() {\n  return 0;\n}",
+      hints: ["Standard success return is 0."],
+      xpReward: 100,
+      difficulty: "Beginner",
+      connections: []
+    }
+  ],
+  kotlin: [
+    {
+      id: "kotlin-1",
+      room: "reactor",
+      title: "Kotlin Kickoff",
+      description: "Print 'Hello Kotlin' using println.",
+      type: "code",
+      starterCode: "fun main() {\n    \n}",
+      correctAnswer: "fun main() {\n    println('Hello Kotlin')\n}",
+      hints: ["Use println()."],
+      xpReward: 100,
+      difficulty: "Beginner",
+      connections: []
+    }
+  ],
+  go: [
+    {
+      id: "go-1",
+      room: "reactor",
+      title: "Go Gopher",
+      description: "Import the 'fmt' package.",
+      type: "code",
+      starterCode: "package main\n\nimport ",
+      correctAnswer: "package main\n\nimport 'fmt'",
+      hints: ["Package name is fmt."],
+      xpReward: 100,
+      difficulty: "Beginner",
+      connections: []
+    }
   ]
 };
