@@ -611,8 +611,10 @@ select option {
 }
 
 #root .avatar-option.selected {
-  border: 4px solid var(--text-main) !important;
-  background: var(--panel-bg) !important;
+  border: 4px solid var(--accent-blue) !important;
+  background: var(--btn-active) !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 0 15px var(--accent-blue) !important;
 }
 
 #root .avatar-option {

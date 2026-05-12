@@ -91,8 +91,8 @@ export default function AuthPage() {
       )}
 
       {step === "avatar" && (
-        <div id="avatarScreen" style={{ display: "flex" }}>
-          <div className="avatar-title">CHOOSE YOUR CREWMATE</div>
+        <div id="avatarScreen" style={{ display: "flex", flexDirection: "column", alignItems: "center", width: "100%", gap: "1rem" }}>
+          <div className="avatar-title" style={{ marginBottom: "1rem" }}>CHOOSE YOUR CREWMATE</div>
           <div className="avatar-grid">
             {Object.keys(CREW_COLORS).map((name) => (
               <button key={name} className={`avatar-option ${avatar === name ? "selected" : ""}`} onClick={() => setAvatar(name)}>
