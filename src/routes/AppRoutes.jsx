@@ -25,6 +25,12 @@ export default function AppRoutes() {
       >
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/levels/:language" element={<LevelMapPage />} />
+        <Route path="/levels" element={<Dashboard />} />
+        <Route path="/mcq" element={<Dashboard />} />
+        <Route path="/flashcards" element={<Dashboard />} />
+        <Route path="/daily" element={<Dashboard />} />
+        <Route path="/notes" element={<Dashboard />} />
+        <Route path="/certs" element={<Dashboard />} />
         <Route path="/profile" element={<Dashboard />} />
       </Route>
 

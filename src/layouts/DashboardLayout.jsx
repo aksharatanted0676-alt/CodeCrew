@@ -4,7 +4,7 @@ export default function DashboardLayout({ sidebar, title, xp, streak, children }
   const { toggleTheme } = useTheme();
 
   return (
-    <>
+    <div className="dashboard-wrapper" style={{ display: "flex", width: "100%", minHeight: "100vh" }}>
       {sidebar}
       <div className="topbar">
         <div className="tb-title" id="tbTitle">{title}</div>
@@ -28,6 +28,6 @@ export default function DashboardLayout({ sidebar, title, xp, streak, children }
         </div>
       </div>
       <div className="main">{children}</div>
-    </>
+    </div>
   );
 }

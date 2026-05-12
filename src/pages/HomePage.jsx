@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { LANGUAGES } from "../utils/data";
+import { getCurrentUserName } from "../services/storage";
 
 export default function HomePage() {
   const [filter, setFilter] = useState("all");
@@ -30,8 +31,25 @@ export default function HomePage() {
           <li><a href="#ready">CONTACT</a></li>
         </ul>
         <div className="nav-btns">
-          <Link to="/auth" className="btn-ghost">LOGIN</Link>
-          <Link to="/auth?signup=true" className="btn-solid">SIGN UP</Link>
+          {getCurrentUserName() ? (
+            <>
+              <Link to="/dashboard" className="btn-ghost">DASHBOARD</Link>
+              <button 
+                className="btn-solid" 
+                onClick={() => {
+                  localStorage.removeItem("cc_current_user");
+                  window.location.reload();
+                }}
+              >
+                LOGOUT
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/auth" className="btn-ghost">LOGIN</Link>
+              <Link to="/auth?signup=true" className="btn-solid">SIGN UP</Link>
+            </>
+          )}
         </div>
       </nav>
 
@@ -47,7 +65,9 @@ export default function HomePage() {
           </h1>
           <p className="hero-sub">Turn coding practice into competitive missions and level up daily.</p>
           <div className="hero-btns" style={{ display: 'flex', gap: '1.2rem', justifyContent: 'center' }}>
-            <Link to="/auth?signup=true" className="btn-main">▶ GET STARTED</Link>
+            <Link to={getCurrentUserName() ? "/dashboard" : "/auth?signup=true"} className="btn-main">
+              ▶ {getCurrentUserName() ? "GO TO MISSIONS" : "GET STARTED"}
+            </Link>
             <a href="#languages" className="btn-main red">⚡ HOW IT WORKS</a>
           </div>
         </div>
@@ -84,17 +104,19 @@ export default function HomePage() {
 
         <div className="cards-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
           {filtered.map((lang) => (
-            <div className="lang-card" key={lang.id} style={{ animationDelay: '0.1s' }}>
-              <div className="card-thumb-bg" style={{ height: '160px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(255,255,255,0.02)', borderRadius: '14px 14px 0 0' }}>
-                <span style={{ fontSize: "4.5rem" }}>{lang.emoji}</span>
-              </div>
-              <div className="card-body" style={{ padding: '1.5rem', background: 'var(--card)', borderRadius: '0 0 14px 14px', border: '1px solid var(--border)', borderTop: 'none' }}>
-                <div className="card-lang" style={{ fontFamily: "'Press Start 2P'", fontSize: '.8rem', marginBottom: '.8rem', color: 'var(--white)' }}>{lang.name}</div>
-                <div className="card-desc" style={{ fontFamily: "'Share Tech Mono'", fontSize: '.85rem', color: 'var(--grey)', lineHeight: '1.6' }}>
-                  Mission track for {lang.name} with puzzles, flashcards, and battles.
+            <Link to={`/levels/${lang.slug}`} className="lang-card-link" key={lang.id} style={{ textDecoration: 'none' }}>
+              <div className="lang-card" style={{ animationDelay: '0.1s', height: '100%' }}>
+                <div className="card-thumb-bg" style={{ height: '160px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(255,255,255,0.02)', borderRadius: '14px 14px 0 0' }}>
+                  <span style={{ fontSize: "4.5rem" }}>{lang.emoji}</span>
+                </div>
+                <div className="card-body" style={{ padding: '1.5rem', background: 'var(--card)', borderRadius: '0 0 14px 14px', border: '1px solid var(--border)', borderTop: 'none' }}>
+                  <div className="card-lang" style={{ fontFamily: "'Press Start 2P'", fontSize: '.8rem', marginBottom: '.8rem', color: 'var(--white)' }}>{lang.name}</div>
+                  <div className="card-desc" style={{ fontFamily: "'Share Tech Mono'", fontSize: '.85rem', color: 'var(--grey)', lineHeight: '1.6' }}>
+                    Mission track for {lang.name} with puzzles, flashcards, and battles.
+                  </div>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </section>

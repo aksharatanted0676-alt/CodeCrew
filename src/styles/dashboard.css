@@ -43,7 +43,6 @@ body {
     font-family: var(--font-ui);
     background: var(--bg);
     color: var(--text);
-    display: flex;
     overflow-x: hidden;
     cursor: default;
 }
@@ -648,10 +647,14 @@ body {
 
 /* MAIN */
 .main {
-    margin-left: var(--sidebar-w);
     padding-top: 56px;
     min-height: 100vh;
     width: 100%;
+    transition: margin-left 0.3s ease;
+}
+
+.dashboard-wrapper .main {
+    margin-left: var(--sidebar-w);
 }
 
 .page {

@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { LANGUAGES } from "../utils/data";
 import { getCurrentUser, upsertUser } from "../services/storage";
 import { useGame } from "../context/GameContext";
@@ -8,9 +8,21 @@ import Crewmate from "../components/Crewmate";
 
 export default function Dashboard() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { progress, completeRoom } = useGame();
   const [user, setUser] = useState(() => getCurrentUser());
-  const [activePage, setActivePage] = useState("dashboard");
+  
+  // Sync active page with URL
+  const activePage = useMemo(() => {
+    const path = location.pathname.split("/")[1];
+    return ["mcq", "levels", "flashcards", "daily", "notes", "certs", "profile"].includes(path) ? path : "dashboard";
+  }, [location.pathname]);
+  
+  const [activeTab, setActiveTab] = useState(activePage); // Internal tab state for buttons if needed
+  
+  useEffect(() => {
+    setActiveTab(activePage);
+  }, [activePage]);
   
   // Note state
   const [noteTitle, setNoteTitle] = useState("");
