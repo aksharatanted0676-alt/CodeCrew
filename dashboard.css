@@ -2203,9 +2203,7 @@ body {
     transform: scale(0);
 }
 
-/* ══════════════════════════════════════════════
-   COMPREHENSIVE LIGHT MODE OVERRIDES
-   ══════════════════════════════════════════════ */
+/*COMPREHENSIVE LIGHT MODE OVERRIDES*/
 
 /* Progress bars & day dots: rgba(white) invisible on light bg */
 [data-theme="light"] .xp-bar {
