@@ -571,8 +571,9 @@ body {
 
 .nav-btn.active {
     color: var(--cyan);
-    background: rgba(0, 180, 216, .1);
-    border-left-color: var(--cyan);
+    background: rgba(0, 180, 216, .15);
+    border-left: 4px solid var(--cyan);
+    text-shadow: 0 0 8px var(--cyan);
 }
 
 .nav-btn .ni {
@@ -2683,3 +2684,342 @@ body {
 }
 
 /* --- ADVANCED DASHBOARD SECTION STYLES --- */
+
+/* ── LEVEL MAP V3 ── */
+.lvl-v3-header {
+    margin-bottom: 1.5rem;
+}
+.lvl-v3-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+}
+.lvl-v3-controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+.lvl-sel {
+    width: 160px;
+    background: rgba(0, 180, 216, 0.05);
+}
+.lvl-v3-pg-stats {
+    font-family: 'Share Tech Mono';
+    font-size: 0.85rem;
+    color: var(--grey);
+}
+.lvl-v3-legend {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    font-family: 'Share Tech Mono';
+    font-size: 0.8rem;
+}
+.leg-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.leg-item .dot { font-size: 1.2rem; }
+.leg-item .dot.open { color: var(--cyan); }
+.leg-item .dot.done { color: var(--green); }
+.leg-item .dot.locked { color: #444; }
+.leg-hint { color: var(--yellow); margin-left: auto; }
+
+/* ── SHIP ROOM V3 ── */
+.ship-v3-room {
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.v3-room-box {
+    width: 100%;
+    height: 100%;
+    background: rgba(4, 8, 15, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    position: relative;
+}
+.ship-v3-room.unlocked .v3-room-box {
+    border-color: var(--cyan);
+    box-shadow: 0 0 10px rgba(0, 180, 216, 0.2);
+}
+.ship-v3-room.completed .v3-room-box {
+    border-color: var(--green);
+    background: rgba(25, 172, 69, 0.05);
+}
+.ship-v3-room.locked {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+.v3-room-name {
+    font-family: 'Press Start 2P';
+    font-size: 0.42rem;
+    color: var(--cyan);
+    margin-bottom: 4px;
+    text-align: center;
+}
+.completed .v3-room-name { color: var(--green); }
+.v3-room-stats {
+    font-family: 'Share Tech Mono';
+    font-size: 0.6rem;
+    color: var(--grey);
+    margin-bottom: 6px;
+}
+.v3-room-dots {
+    display: flex;
+    gap: 4px;
+}
+.v3-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+.v3-dot.active { background: var(--cyan); box-shadow: 0 0 5px var(--cyan); }
+.v3-dot.done { background: var(--green); }
+.v3-room-lock {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    font-size: 0.7rem;
+}
+
+/* ── FLASHCARDS V3 ── */
+.fc-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2rem;
+}
+.fc-lang-select {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.fc-sel { width: 180px; }
+.fc-hint-text { font-family: 'Share Tech Mono'; font-size: 0.8rem; color: var(--grey); }
+.fc-nav-controls { display: flex; align-items: center; gap: 1rem; }
+.fc-nav-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    font-family: 'Press Start 2P';
+    font-size: 0.5rem;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.fc-pg-count { font-family: 'Press Start 2P'; font-size: 0.6rem; color: var(--grey); }
+.fc-arena {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    perspective: 1000px;
+}
+.fc-card-main {
+    width: 500px;
+    height: 280px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+.fc-card-main.flipped { transform: rotateY(180deg); }
+.fc-side {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border: 2px solid var(--cyan);
+    border-radius: 16px;
+    background: rgba(0, 180, 216, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    box-shadow: 0 0 20px rgba(0, 180, 216, 0.1);
+}
+.fc-back { transform: rotateY(180deg); border-color: var(--green); }
+.fc-q-text, .fc-a-text {
+    font-family: 'Share Tech Mono';
+    font-size: 1.4rem;
+    text-align: center;
+    color: #fff;
+}
+.fc-sub-hint {
+    position: absolute;
+    bottom: 1.5rem;
+    font-size: 0.75rem;
+    color: var(--grey);
+    font-family: 'Share Tech Mono';
+}
+.fc-feedback-btns { display: flex; gap: 1.5rem; }
+.fc-f-btn {
+    padding: 0.6rem 1.8rem;
+    font-family: 'Press Start 2P';
+    font-size: 0.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+}
+.got-it { background: rgba(25, 172, 69, 0.2); color: var(--green); border: 1px solid var(--green); }
+.again { background: rgba(197, 17, 17, 0.2); color: var(--red); border: 1px solid var(--red); }
+.fc-f-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+
+.fc-deck-progress {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+}
+.fc-deck-progress label {
+    font-family: 'Press Start 2P';
+    font-size: 0.45rem;
+    color: var(--grey);
+    display: block;
+    margin-bottom: 1rem;
+}
+.fc-prog-steps { display: flex; gap: 8px; flex-wrap: wrap; }
+.fc-step {
+    width: 18px;
+    height: 18px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 4px;
+}
+.fc-step.done { background: var(--green); }
+.fc-step.current { border: 2px solid var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+
+/* ── DAILY V3 ── */
+.daily-v3-card {
+    background: rgba(0, 180, 216, 0.05);
+    border: 1px solid var(--purple);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+.daily-v3-header { display: flex; justify-content: space-between; margin-bottom: 2rem; }
+.daily-v3-tag { font-family: 'Press Start 2P'; font-size: 0.6rem; color: var(--purple); }
+.daily-v3-timer { font-family: 'Share Tech Mono'; font-size: 1.1rem; color: var(--yellow); }
+.daily-v3-q { font-family: 'Share Tech Mono'; font-size: 1.3rem; color: #fff; margin-bottom: 2rem; }
+.daily-v3-opts { display: flex; flex-direction: column; gap: 1rem; }
+.v3-opt-btn {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    color: var(--text);
+    text-align: left;
+    font-family: 'Share Tech Mono';
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    gap: 1rem;
+}
+.v3-opt-letter { color: var(--cyan); }
+.v3-opt-btn:hover { border-color: var(--cyan); background: rgba(0, 180, 216, 0.05); }
+.v3-opt-btn.correct { border-color: var(--green); background: rgba(25, 172, 69, 0.1); }
+.v3-opt-btn.wrong { border-color: var(--red); background: rgba(197, 17, 17, 0.1); }
+
+.daily-v3-streak {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+}
+.v3-streak-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; }
+.v3-streak-title { font-family: 'Press Start 2P'; font-size: 0.7rem; color: #fff; }
+.v3-streak-val { font-family: 'Press Start 2P'; font-size: 0.9rem; color: var(--green); }
+.v3-streak-sub { font-family: 'Share Tech Mono'; font-size: 0.85rem; color: var(--grey); margin-bottom: 1.5rem; }
+.v3-streak-bar { display: flex; gap: 6px; }
+.v3-streak-dot { flex: 1; height: 12px; background: rgba(255,255,255,0.05); border-radius: 2px; }
+.v3-streak-dot.active { background: var(--green); }
+.v3-streak-dot.current { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+
+/* ── NOTES V3 ── */
+.notes-v3-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.notes-v3-layout { display: flex; gap: 1.5rem; height: calc(100vh - 220px); }
+.notes-v3-sidebar {
+    width: 260px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+.notes-v3-item {
+    padding: 1rem;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    font-family: 'Share Tech Mono';
+    font-size: 0.95rem;
+    color: var(--grey);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+.notes-v3-item:hover { background: rgba(255,255,255,0.06); }
+.notes-v3-item.active { border-color: var(--cyan); color: #fff; background: rgba(0, 180, 216, 0.05); }
+.notes-v3-editor {
+    flex: 1;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    position: relative;
+}
+.notes-v3-input-title {
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+    font-family: 'Press Start 2P';
+    font-size: 0.8rem;
+    color: #fff;
+    outline: none;
+    margin-bottom: 1.5rem;
+}
+.notes-v3-textarea {
+    flex: 1;
+    background: none;
+    border: none;
+    resize: none;
+    font-family: 'Share Tech Mono';
+    font-size: 1.1rem;
+    color: var(--text);
+    outline: none;
+    line-height: 1.6;
+}
+.notes-v3-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+.notes-v3-del-btn {
+    background: rgba(197, 17, 17, 0.1);
+    color: var(--red);
+    border: 1px solid var(--red);
+    padding: 0.5rem 1rem;
+    font-family: 'Press Start 2P';
+    font-size: 0.45rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.notes-v3-status { font-family: 'Share Tech Mono'; font-size: 0.8rem; color: var(--grey); }

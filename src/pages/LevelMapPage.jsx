@@ -17,37 +17,23 @@ export default function LevelMapPage() {
 
   return (
     <div className="page active" id="page-levels">
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          flexWrap: "wrap",
-          gap: ".8rem",
-          marginBottom: "1rem",
-        }}
-      >
-        <div className="sec-title" style={{ marginBottom: 0 }}>
-          🗺️ {currentLang?.name?.toUpperCase() || "LEVEL"} <span>MAP</span>
-        </div>
-        <div style={{ display: "flex", gap: ".8rem", alignItems: "center" }}>
-          <select
-            className="sel"
-            id="lvlLang"
-            value={language}
-            onChange={(e) => navigate(`/levels/${e.target.value}`)}
-            style={{ width: "160px" }}
-          >
-            {LANGUAGES.map((l) => (
-              <option key={l.slug} value={l.slug}>
-                {l.name}
-              </option>
-            ))}
-          </select>
-          <div id="lvlProg" style={{ fontFamily: "'Share Tech Mono'", fontSize: ".82rem", color: "var(--grey)" }}>
-            {completedCount} / {totalCount} ROOMS SECURED
-          </div>
-        </div>
+      <div className="lvl-v3-header">
+         <div className="lvl-v3-title-row">
+            <div className="sec-title">🗺️ LEVEL <span>MAP</span></div>
+            <div className="lvl-v3-controls">
+               <select className="sel lvl-sel" value={language} onChange={(e) => navigate(`/levels/${e.target.value}`)}>
+                  {LANGUAGES.map((l) => <option key={l.slug} value={l.slug}>{l.emoji} {l.name}</option>)}
+               </select>
+               <div className="lvl-v3-pg-stats">{completedCount} / {totalCount} done</div>
+            </div>
+         </div>
+         
+         <div className="lvl-v3-legend">
+            <div className="leg-item"><span className="dot open">●</span> Open</div>
+            <div className="leg-item"><span className="dot done">●</span> Completed</div>
+            <div className="leg-item"><span className="dot locked">●</span> Locked</div>
+            <div className="leg-hint">⚡ Click a room to enter!</div>
+         </div>
       </div>
 
       <ShipMap language={language} challenges={langChallenges} />

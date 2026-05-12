@@ -65,6 +65,7 @@ export default function ShipMap({ language, challenges }) {
         overflow: "hidden",
         borderRadius: "14px",
         border: "1px solid var(--border)",
+        background: "#04080f"
       }}
     >
       <div
@@ -75,9 +76,7 @@ export default function ShipMap({ language, challenges }) {
           top: 0,
           width: `${SHIP_BASE_W}px`,
           height: `${SHIP_BASE_H}px`,
-          background: "#04080f",
           overflow: "hidden",
-          borderRadius: "14px",
           transform: `scale(${scale}) translateX(-50%)`,
           transformOrigin: "top left",
         }}
@@ -95,6 +94,8 @@ export default function ShipMap({ language, challenges }) {
               <React.Fragment key={idx}>
                 <line x1={ax} y1={ay} x2={bx} y2={by} stroke="rgba(0,180,216,0.1)" strokeWidth="12" strokeLinecap="round" />
                 <line x1={ax} y1={ay} x2={bx} y2={by} stroke="rgba(0,180,216,0.4)" strokeWidth="2" strokeDasharray="5,5" />
+                {/* Lightning bolt icons on corridors */}
+                <text x={(ax+bx)/2} y={(ay+by)/2} fill="var(--cyan)" fontSize="12" textAnchor="middle" dominantBaseline="middle" style={{ opacity: 0.6 }}>⚡</text>
               </React.Fragment>
             );
           })}
@@ -109,35 +110,29 @@ export default function ShipMap({ language, challenges }) {
             return (
               <div
                 key={room.id}
-                className={`ship-room ${isUnlocked ? "unlocked" : "locked"} ${isCompleted ? "completed" : ""}`}
+                className={`ship-v3-room ${isUnlocked ? "unlocked" : "locked"} ${isCompleted ? "completed" : ""}`}
                 style={{
                   position: "absolute",
                   left: room.x,
                   top: room.y,
                   width: room.w,
                   height: room.h,
-                  background: isCompleted ? "rgba(25, 172, 69, 0.15)" : (isUnlocked ? `${room.color}15` : "rgba(255,255,255,0.02)"),
-                  border: `1px solid ${isCompleted ? "#19ac45" : (isUnlocked ? room.color : "rgba(255,255,255,0.1)")}`,
-                  borderRadius: "10px",
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  cursor: isUnlocked ? "pointer" : "not-allowed",
                   zIndex: isUnlocked ? 5 : 3
                 }}
                 onClick={() => isUnlocked && setSelectedChallenge(challenge)}
               >
-                <div style={{ 
-                  fontFamily: '"Press Start 2P"', 
-                  fontSize: "0.45rem", 
-                  color: isUnlocked ? (isCompleted ? "#19ac45" : room.color) : "#444",
-                  textAlign: "center"
-                }}>
-                  {room.name}
+                <div className="v3-room-box">
+                   {isUnlocked ? null : <div className="v3-room-lock">🔒</div>}
+                   <div className="v3-room-name">{room.name}</div>
+                   <div className="v3-room-stats">{isCompleted ? '1/1' : '0/1'} done</div>
+                   <div className="v3-room-dots">
+                      <div className={`v3-dot ${isCompleted ? 'done' : (isUnlocked ? 'active' : '')}`}></div>
+                      <div className="v3-dot"></div>
+                      <div className="v3-dot"></div>
+                      <div className="v3-dot"></div>
+                      <div className="v3-dot"></div>
+                   </div>
                 </div>
-                {isCompleted && <div style={{ marginTop: '4px', fontSize: '0.6rem', color: '#19ac45' }}>✓</div>}
-                {!isUnlocked && <div style={{ marginTop: '4px', fontSize: '0.6rem', opacity: 0.3 }}>🔒</div>}
               </div>
             );
           })}
