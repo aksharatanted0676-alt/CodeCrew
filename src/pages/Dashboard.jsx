@@ -10,19 +10,15 @@ import Crewmate from "../components/Crewmate";
 export default function Dashboard() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { progress, completeRoom, addXP } = useGame();
+  const { progress, addXP } = useGame();
   const [user, setUser] = useState(() => getCurrentUser());
   
+  // Derive active page directly from URL
   const activePage = useMemo(() => {
     const path = location.pathname.split("/")[1];
-    return ["mcq", "levels", "flashcards", "daily", "notes", "certs", "profile"].includes(path) ? path : "dashboard";
+    const validPages = ["mcq", "levels", "flashcards", "daily", "notes", "certs", "profile"];
+    return validPages.includes(path) ? path : "dashboard";
   }, [location.pathname]);
-  
-  const [activeTab, setActiveTab] = useState(activePage);
-  
-  useEffect(() => {
-    setActiveTab(activePage);
-  }, [activePage]);
   
   // MCQ BATTLE STATE
   const [mcqState, setMcqState] = useState("config"); 
@@ -82,8 +78,10 @@ export default function Dashboard() {
     const diffKey = mcqConfig.diff;
     const available = mcqData[langKey]?.[diffKey] || [];
     
+    console.log("DEBUG MCQ START:", { langKey, diffKey, count: available.length });
+
     if (available.length === 0) {
-      alert("No questions available for this selection yet!");
+      alert(`No ${diffKey} questions available for ${langKey} yet!`);
       return;
     }
 
@@ -190,14 +188,14 @@ export default function Dashboard() {
         <div className="sec-title v2-sec-title">LANGUAGE <span>MISSIONS</span></div>
         <div className="lang-grid v2-lang-grid">
           {LANGUAGES.map((l) => (
-              <div className="lang-card v2-lang-card" key={l.slug} onClick={() => navigate(`/levels/${l.slug}`)}>
-                <div className="v2-locked-badge">LOCKED</div>
-                <div className="v2-lang-icon">{l.emoji}</div>
-                <div className="v2-lang-name">{l.name}</div>
-                <div className="v2-lang-status">LOCKED</div>
-                <div className="v2-lang-lock">🔓</div>
-              </div>
-            ))}
+            <div className="lang-card v2-lang-card" key={l.slug} onClick={() => navigate(`/levels/${l.slug}`)}>
+              <div className="v2-locked-badge">LOCKED</div>
+              <div className="v2-lang-icon">{l.emoji}</div>
+              <div className="v2-lang-name">{l.name}</div>
+              <div className="v2-lang-status">LOCKED</div>
+              <div className="v2-lang-lock">🔓</div>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -300,27 +298,6 @@ export default function Dashboard() {
                <button className="btn-p" onClick={() => setMcqState("config")}>BACK TO CONFIG</button>
              </div>
            )}
-        </div>
-      )}
-
-      {/* LEVELS PAGE */}
-      {activePage === "levels" && (
-        <div className="page active" id="page-levels">
-          <div className="sec-title">🗺️ MISSION <span>MAPS</span></div>
-          <div className="lang-grid">
-            {LANGUAGES.map((l) => (
-              <div className="lang-card" key={l.slug} onClick={() => navigate(`/levels/${l.slug}`)}>
-                <div className="lang-card-hdr">
-                  <span className="lang-card-icon">{l.emoji}</span>
-                  <div className="lang-info">
-                    <div className="lang-card-name">{l.name}</div>
-                    <div className="lang-card-meta">{(progress.completedRooms[l.slug] || []).length} / {challenges[l.slug]?.length || 0} ROOMS</div>
-                  </div>
-                </div>
-                <div className="btn-out" style={{ marginTop: '1rem', width: '100%', textAlign: 'center' }}>ENTER MAP</div>
-              </div>
-            ))}
-          </div>
         </div>
       )}
 
