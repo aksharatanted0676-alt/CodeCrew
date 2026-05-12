@@ -1,7 +1,3 @@
-/* =============================================
-   CODECREW – SHARED JAVASCRIPT UTILITIES
-   ============================================= */
-
 // ── Crewmate Colors ──
 const CREW_COLORS_ARRAY = [
     '#c51111', '#132ed1', '#117f2d', '#ed54ba',
