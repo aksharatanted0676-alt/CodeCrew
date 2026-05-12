@@ -21,12 +21,20 @@ export default function ShipMap({ language, challenges }) {
     return challenges.find((c) => c.room.toLowerCase() === roomId.toLowerCase() || c.id.toLowerCase().includes(roomId.toLowerCase()));
   };
 
+  const getCurrentRoom = () => {
+    for (const room of SHIP_ROOMS) {
+      const ch = getChallengeForRoom(room.id);
+      if (ch && unlockedIds.includes(ch.id) && !completedIds.includes(ch.id)) return room.id;
+    }
+    return null;
+  };
+  const currentRoomId = getCurrentRoom();
+
   useEffect(() => {
     const fitMap = () => {
       if (wrapRef.current) {
         const w = wrapRef.current.clientWidth;
-        const s = Math.min(1.4, Math.max(0.5, w / SHIP_BASE_W));
-        setScale(s);
+        setScale(Math.min(1.4, Math.max(0.5, w / SHIP_BASE_W)));
       }
     };
     fitMap();
@@ -35,27 +43,23 @@ export default function ShipMap({ language, challenges }) {
   }, []);
 
   useEffect(() => {
-    if (canvasRef.current) {
-      const canvas = canvasRef.current;
-      const ctx = canvas.getContext("2d");
-      canvas.width = SHIP_BASE_W;
-      canvas.height = SHIP_BASE_H;
+    if (!canvasRef.current) return;
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext("2d");
+    canvas.width = SHIP_BASE_W;
+    canvas.height = SHIP_BASE_H;
 
-      ctx.fillStyle = "#04080f";
-      ctx.fillRect(0, 0, SHIP_BASE_W, SHIP_BASE_H);
-
-      // Stars
-      for (let i = 0; i < 200; i++) {
-        const x = Math.random() * SHIP_BASE_W;
-        const y = Math.random() * SHIP_BASE_H;
-        const r = Math.random() * 1.5;
-        ctx.fillStyle = `rgba(255, 255, 255, ${Math.random() * 0.5 + 0.2})`;
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
+    // Canvas intentionally left transparent so CSS retro background shines through.
+    // The previous purple gradients and clouds have been removed.
   }, []);
+
+  const getCompletedForRoom = (roomId) => {
+    return (progress.completedRooms[language] || []).filter(id => {
+      const c = challenges.find(ch => ch.id === id);
+      return c && (c.room.toLowerCase() === roomId.toLowerCase());
+    }).length;
+  };
+  const getTotalForRoom = (roomId) => challenges.filter(c => c.room.toLowerCase() === roomId.toLowerCase()).length;
 
   return (
     <div
@@ -66,19 +70,15 @@ export default function ShipMap({ language, challenges }) {
         width: "100%",
         height: `${SHIP_BASE_H * scale}px`,
         overflow: "hidden",
-        borderRadius: "14px",
-        border: "1px solid var(--border)",
-        background: "#04080f"
+        borderRadius: "0px",
+        background: "transparent"
       }}
     >
       <div
         id="shipMap"
         style={{
-          position: "absolute",
-          left: "50%",
-          top: 0,
-          width: `${SHIP_BASE_W}px`,
-          height: `${SHIP_BASE_H}px`,
+          position: "absolute", left: "50%", top: 0,
+          width: `${SHIP_BASE_W}px`, height: `${SHIP_BASE_H}px`,
           overflow: "hidden",
           transform: `scale(${scale}) translateX(-50%)`,
           transformOrigin: "top left",
@@ -93,11 +93,16 @@ export default function ShipMap({ language, challenges }) {
             if (!rA || !rB) return null;
             const ax = rA.x + rA.w / 2, ay = rA.y + rA.h / 2;
             const bx = rB.x + rB.w / 2, by = rB.y + rB.h / 2;
+            const chA = getChallengeForRoom(rA.id);
+            const chB = getChallengeForRoom(rB.id);
+            const bothUnlocked = chA && chB && unlockedIds.includes(chA.id) && unlockedIds.includes(chB.id);
+            const lineColor = bothUnlocked ? "var(--text-main)" : "var(--text-muted)";
+
             return (
               <React.Fragment key={idx}>
-                <line x1={ax} y1={ay} x2={bx} y2={by} stroke="rgba(0,180,216,0.2)" strokeWidth="4" strokeDasharray="8,8" />
-                <circle cx={(ax+bx)/2} cy={(ay+by)/2} r="8" fill="rgba(4,8,15,0.8)" stroke="var(--cyan)" strokeWidth="1" />
-                <text x={(ax+bx)/2} y={(ay+by)/2} fill="var(--cyan)" fontSize="8" textAnchor="middle" dominantBaseline="middle">⚡</text>
+                <line x1={ax} y1={ay} x2={bx} y2={by} stroke={lineColor} strokeWidth="3" strokeDasharray="8,6" />
+                <circle cx={(ax+bx)/2} cy={(ay+by)/2} r="7" fill="var(--panel-bg)" stroke={lineColor} strokeWidth="2" />
+                <text x={(ax+bx)/2} y={(ay+by)/2+1} fill={lineColor} fontSize="7" textAnchor="middle" dominantBaseline="middle">⚡</text>
               </React.Fragment>
             );
           })}
@@ -108,47 +113,45 @@ export default function ShipMap({ language, challenges }) {
             const challenge = getChallengeForRoom(room.id);
             const isUnlocked = challenge ? unlockedIds.includes(challenge.id) : false;
             const isCompleted = challenge ? completedIds.includes(challenge.id) : false;
-            const isFirstRoom = room.id === "reactor";
+            const isCurrent = room.id === currentRoomId;
+            const doneCount = getCompletedForRoom(room.id);
+            const totalRoom = getTotalForRoom(room.id) || 5;
 
             return (
               <div
                 key={room.id}
-                className={`ship-v3-room ${isUnlocked ? "unlocked" : "locked"} ${isCompleted ? "completed" : ""}`}
+                className={`px-ship-room ${isUnlocked ? "unlocked" : "locked"} ${isCompleted ? "completed" : ""} ${isCurrent ? "current" : ""}`}
                 style={{
-                  position: "absolute",
-                  left: room.x,
-                  top: room.y,
-                  width: room.w,
-                  height: room.h,
-                  zIndex: isUnlocked ? 5 : 3
+                  position: "absolute", left: room.x, top: room.y,
+                  width: room.w, height: room.h,
+                  zIndex: isCurrent ? 10 : isUnlocked ? 5 : 3
                 }}
                 onClick={() => isUnlocked && setSelectedChallenge(challenge)}
               >
-                <div className="v3-room-box">
-                   {isUnlocked ? (
-                     <>
-                        <div className="v3-room-name">{room.name.toUpperCase()}</div>
-                        <div className="v3-room-stats">{isCompleted ? "1/1" : "0/1"} done</div>
-                        <div className="v3-room-dots">
-                           <div className="v3-dot active"></div>
-                           <div className="v3-dot"></div>
-                           <div className="v3-dot"></div>
-                           <div className="v3-dot"></div>
-                           <div className="v3-dot"></div>
+                <div className="px-room-box">
+                  {isUnlocked ? (
+                    <>
+                      {isCompleted && <div className="px-room-check">✓</div>}
+                      <div className="px-room-name">{room.name}</div>
+                      <div className="px-room-stats">{doneCount} / {totalRoom} DONE</div>
+                      <div className="px-room-dots">
+                        {Array.from({ length: Math.min(totalRoom, 5) }).map((_, i) => (
+                          <div key={i} className={`px-rdot ${i < doneCount ? 'filled' : ''}`}></div>
+                        ))}
+                      </div>
+                      {isCurrent && (
+                        <div style={{ position: "absolute", bottom: "-14px", left: "-14px" }}>
+                          <Crewmate color={user?.avatarColor || "#c51111"} size={36} />
                         </div>
-                        {isFirstRoom && (
-                          <div className="v3-crew-pos" style={{ position: "absolute", bottom: "-10px", left: "-10px" }}>
-                             <Crewmate color={user?.avatarColor || "#c51111"} size={32} />
-                          </div>
-                        )}
-                     </>
-                   ) : (
-                     <>
-                        <div className="v3-room-lock">🔒</div>
-                        <div className="v3-room-name locked">{room.name.toUpperCase()}</div>
-                        <div className="v3-room-stats">LOCKED</div>
-                     </>
-                   )}
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <div className="px-room-lock">LOCKED</div>
+                      <div className="px-room-name locked">{room.name}</div>
+                      <div className="px-room-stats locked">LOCKED</div>
+                    </>
+                  )}
                 </div>
               </div>
             );
@@ -157,11 +160,7 @@ export default function ShipMap({ language, challenges }) {
       </div>
 
       {selectedChallenge && (
-        <ChallengeModal
-          challenge={selectedChallenge}
-          language={language}
-          onClose={() => setSelectedChallenge(null)}
-        />
+        <ChallengeModal challenge={selectedChallenge} language={language} onClose={() => setSelectedChallenge(null)} />
       )}
     </div>
   );

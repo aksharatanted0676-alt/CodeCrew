@@ -91,6 +91,26 @@ export const GameProvider = ({ children }) => {
     });
   };
 
+  const incrementStreak = () => {
+    setProgress(prev => {
+      const today = new Date().toDateString();
+      const lastDate = prev.lastDailyDate;
+      
+      // Already completed today
+      if (lastDate === today) return prev;
+      
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      const wasYesterday = lastDate === yesterday.toDateString();
+      
+      return {
+        ...prev,
+        streak: wasYesterday || !lastDate ? prev.streak + 1 : 1,
+        lastDailyDate: today
+      };
+    });
+  };
+
   const toggleSound = () => {
     setProgress(prev => ({ ...prev, soundEnabled: !prev.soundEnabled }));
   };
@@ -108,7 +128,7 @@ export const GameProvider = ({ children }) => {
   };
 
   return (
-    <GameContext.Provider value={{ progress, completeRoom, addXP, toggleSound, playSound }}>
+    <GameContext.Provider value={{ progress, completeRoom, addXP, incrementStreak, toggleSound, playSound }}>
       {children}
     </GameContext.Provider>
   );

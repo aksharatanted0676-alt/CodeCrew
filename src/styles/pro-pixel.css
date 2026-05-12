@@ -1,0 +1,637 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* GLOBAL VARIABLES */
+:root {
+  --bg-color-1: #000000;
+  --panel-bg: #FFFFFF;
+  --panel-border: #000000;
+  --text-main: #000000;
+  --text-muted: #555555;
+  --text-invert: #FFFFFF;
+  
+  --accent-pink: #F48FB1;
+  --accent-blue: #81D4FA;
+  --accent-green: #A5D6A7;
+  --accent-red: #EF9A9A;
+  
+  --btn-bg: #FFFFFF;
+  --btn-hover: #E0E0E0;
+  --btn-active: #BDBDBD;
+  
+  --shadow-color: #000000;
+  --shadow-invert: #FFFFFF;
+}
+
+[data-theme="light"] {
+  --bg-color-1: #FFFFFF;
+  --panel-bg: #FFFFFF;
+  --panel-border: #000000;
+  --text-main: #000000;
+  --text-muted: #555555;
+  --text-invert: #FFFFFF;
+  --btn-bg: #FFFFFF;
+  --btn-hover: #E0E0E0;
+  --btn-active: #BDBDBD;
+  --shadow-color: #000000;
+  --shadow-invert: #FFFFFF;
+}
+
+[data-theme="dark"] {
+  --bg-color-1: #000000;
+  --panel-bg: #000000;
+  --panel-border: #FFFFFF;
+  --text-main: #FFFFFF;
+  --text-muted: #AAAAAA;
+  --text-invert: #000000;
+  --btn-bg: #000000;
+  --btn-hover: #222222;
+  --btn-active: #444444;
+  --shadow-color: #FFFFFF;
+  --shadow-invert: #000000;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Press Start 2P', monospace;
+  background-color: transparent !important;
+  color: var(--text-main);
+}
+
+/* Background Image Handling */
+#root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -100;
+  background-color: var(--bg-color-1);
+  background-image: url('/retro_bg.png');
+  background-size: 512px;
+  background-position: 0 0;
+  image-rendering: pixelated;
+  animation: bg-scroll 60s linear infinite;
+}
+
+[data-theme="light"] #root::before {
+  filter: invert(1);
+}
+
+@keyframes bg-scroll {
+  0% { background-position: 0 0; }
+  100% { background-position: -512px 512px; }
+}
+
+/* OVERRIDE EVERYTHING */
+#root, .App, .sidebar, .nav-sidebar, .topbar, .dash-header, .dashboard-wrapper, .main, .main-content-wrapper, .page {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* PANELS */
+#root .pro-panel, #root .card-box, #root .stat-card, #root .v2-stat-card, #root .certs-v2-card, #root .prof-v2-hero, #root .daily-v3-card, #root .px-modal, #root .home-root .card-body, #root .notes-v3-editor, #root .lang-card, #root .lang-card-content, #root .lang-card-inner, #root .prof-v2-stat, #root .prof-v2-xp-card {
+  background-color: var(--panel-bg) !important;
+  background-image: none !important;
+  border: 4px solid var(--panel-border) !important;
+  box-shadow: 6px 6px 0px var(--shadow-color) !important;
+  border-radius: 0 !important; 
+  padding: 20px;
+  color: var(--text-main) !important;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.home-root .card-thumb-bg {
+  border: 4px solid var(--panel-border) !important;
+  border-bottom: none !important;
+  border-radius: 0 !important;
+  background-color: var(--accent-blue) !important;
+}
+
+/* BUTTONS */
+button, .btn-p, .v2-mission-btn, .certs-v2-btn, .nav-btn, .btn-main {
+  background-color: var(--btn-bg) !important;
+  border: 4px solid var(--panel-border) !important;
+  box-shadow: 4px 4px 0px var(--shadow-color) !important;
+  color: var(--text-main) !important;
+  font-family: 'Press Start 2P', monospace !important;
+  text-transform: uppercase;
+  border-radius: 0 !important;
+  padding: 12px 20px !important;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+  font-size: 12px !important;
+  margin: 5px;
+}
+
+button:active, .btn-p:active, .nav-btn:active {
+  transform: translate(4px, 4px) !important;
+  box-shadow: 0px 0px 0px var(--shadow-color) !important;
+  background-color: var(--btn-active) !important;
+}
+
+button:hover {
+  background-color: var(--btn-hover) !important;
+}
+
+/* TEXT */
+h1, h2, h3, h4, .sec-title, .px-title, .v2-name, .hero-title, .section-title {
+  font-family: 'Press Start 2P', monospace !important;
+  color: var(--text-main) !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  line-height: 1.5;
+  background: transparent !important;
+}
+
+.pro-panel h2, .pro-panel .sec-title, .card-box h2, .px-modal-title, .card-lang {
+  color: var(--text-main) !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0px transparent;
+}
+
+/* SIDEBAR */
+.sidebar {
+  background-color: var(--bg-color-1) !important;
+  border-right: 4px solid var(--panel-border) !important;
+}
+
+.sidebar .nav-btn {
+  width: calc(100% - 20px) !important;
+  margin: 10px !important;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar .nav-btn.active {
+  background-color: var(--panel-border) !important;
+  color: var(--panel-bg) !important;
+}
+
+.sidebar .nav-btn.active svg path, .sidebar .nav-btn.active svg rect {
+  fill: var(--panel-bg) !important;
+}
+
+.sb-logo-txt {
+  color: var(--text-main) !important;
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 18px;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+}
+
+/* TOPBAR */
+.topbar {
+  background-color: var(--panel-bg) !important;
+  border-bottom: 4px solid var(--panel-border) !important;
+  margin: 10px;
+  border-radius: 0;
+  box-shadow: 6px 6px 0px var(--shadow-color) !important;
+}
+
+.tb-title {
+  color: var(--text-main) !important;
+  text-shadow: none !important;
+  font-size: 14px;
+}
+
+.theme-btn {
+  background-image: none !important;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.theme-btn::after {
+  content: "THEME";
+  font-size: 8px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--text-main);
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 16px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color-1);
+  border-left: 4px solid var(--panel-border);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--panel-bg);
+  border: 4px solid var(--panel-border);
+}
+
+/* Override input/select */
+input, select, textarea, .notes-v3-input-title, .notes-v3-textarea {
+  font-family: 'Press Start 2P', monospace !important;
+  background: var(--panel-bg) !important;
+  border: 4px solid var(--panel-border) !important;
+  color: var(--text-main) !important;
+  padding: 10px !important;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  background: var(--btn-hover) !important;
+}
+select option {
+  background: var(--panel-bg) !important;
+  color: var(--text-main) !important;
+}
+
+/* QUIZ OPTIONS */
+.v3-opt-btn, .mcq-opt-btn, .px-opt-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 10px;
+  background-color: var(--panel-bg) !important;
+  border: 4px solid var(--panel-border) !important;
+  color: var(--text-main) !important;
+  padding: 15px !important;
+  box-shadow: 4px 4px 0px var(--shadow-color) !important;
+}
+.v3-opt-btn.correct, .mcq-opt-btn.correct, .px-opt-btn.correct {
+  background-color: var(--accent-green) !important;
+  color: #000 !important;
+}
+.v3-opt-btn.wrong, .mcq-opt-btn.wrong, .px-opt-btn.wrong {
+  background-color: var(--accent-red) !important;
+  color: #000 !important;
+}
+.num-chip-v3.active {
+  background-color: var(--panel-border) !important;
+  color: var(--panel-bg) !important;
+}
+
+/* Layout overrides */
+.dash-v2-header, .dash-v2-stats, .lang-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.v2-stat-card {
+  flex: 1;
+  min-width: 200px;
+}
+.lang-card {
+  flex: 1;
+  min-width: 250px;
+}
+
+.mcq-v3-layout {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Modals */
+.px-modal {
+  max-width: 600px;
+  margin: 0 auto;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: var(--panel-bg) !important;
+  background-image: none !important;
+}
+
+.overlay {
+  background: rgba(0,0,0,0.7) !important;
+}
+
+/* Replace avatars/icons with crisp borders */
+.v2-lang-icon, .card-icon, .px-icon-xp, .px-icon-fire, .px-icon-lvl, .px-icon-map, .px-lang-icon, .px-ni {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 24px !important;
+  color: var(--text-main) !important;
+}
+
+/* Fix specific backgrounds */
+.hero-badge, .v2-locked-badge, .v2-badge, .daily-v3-tag {
+  background-color: var(--panel-border) !important;
+  color: var(--panel-bg) !important;
+  border: 4px solid var(--panel-border) !important;
+  font-family: 'Press Start 2P', monospace !important;
+  padding: 5px 10px;
+  font-size: 10px;
+}
+
+/* Level Map Ship Map */
+.pixelmap-page {
+  background: transparent !important;
+}
+.ship-map-wrap, #shipMapWrap {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.px-ship-room .px-room-box {
+  background: var(--panel-bg) !important;
+  border: 4px solid var(--panel-border) !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 var(--shadow-color) !important;
+  color: var(--text-main) !important;
+}
+
+.px-ship-room.unlocked .px-room-box {
+  border-color: var(--panel-border) !important;
+}
+
+.px-ship-room.current .px-room-box {
+  background: var(--text-main) !important;
+  color: var(--panel-bg) !important;
+  animation: none !important;
+}
+
+.px-ship-room.completed .px-room-box {
+  background: var(--text-muted) !important;
+  color: var(--panel-bg) !important;
+}
+
+.px-room-name, .px-room-status {
+  color: inherit !important;
+}
+
+/* Checkbox-style options for quiz */
+.px-opt-btn {
+  display: flex !important;
+  align-items: center;
+  gap: 15px;
+}
+.px-checkbox {
+  width: 20px;
+  height: 20px;
+  border: 4px solid var(--panel-border);
+  background: var(--panel-bg);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.px-opt-btn.selected .px-checkbox::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: var(--text-main);
+}
+.px-opt-btn.correct .px-checkbox {
+  background: var(--accent-green);
+}
+.px-opt-btn.wrong .px-checkbox {
+  background: var(--accent-red);
+}
+
+/* Floating animation for sprites */
+.sprite-float {
+  animation: px-float 4s ease-in-out infinite;
+}
+@keyframes px-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ====== COMPONENT SPECIFIC FIXES ====== */
+
+/* 1. Flashcards */
+.fc-side {
+  background-color: var(--panel-bg) !important;
+  border: 4px solid var(--panel-border) !important;
+  box-shadow: 6px 6px 0 var(--shadow-color) !important;
+  color: var(--text-main) !important;
+  border-radius: 0 !important;
+}
+.fc-card-main {
+  background: var(--panel-bg) !important;
+  border: 4px solid var(--panel-border) !important;
+  box-shadow: 6px 6px 0 var(--shadow-color) !important;
+  border-radius: 0 !important;
+  min-height: 200px !important;
+}
+.fc-sub-hint {
+  color: var(--text-muted) !important;
+}
+.fc-q-text, .fc-a-text {
+  color: var(--text-main) !important;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+/* 2. Notes UI */
+.notes-v3-editor, .notes-v3-sidebar {
+  background-color: var(--panel-bg) !important;
+  border: 4px solid var(--panel-border) !important;
+  box-shadow: 6px 6px 0 var(--shadow-color) !important;
+  color: var(--text-main) !important;
+  border-radius: 0 !important;
+}
+.notes-v3-textarea {
+  background-color: var(--panel-bg) !important;
+  color: var(--text-main) !important;
+  border: 4px solid var(--panel-border) !important;
+  box-shadow: inset 4px 4px 0 rgba(0,0,0,0.1) !important;
+}
+.note-v3-item {
+  background-color: var(--panel-bg) !important;
+  border: 4px solid var(--panel-border) !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 var(--shadow-color) !important;
+  margin-bottom: 10px;
+}
+.notes-v3-title, .note-v3-title {
+  color: var(--text-main) !important;
+}
+.note-v3-preview {
+  color: var(--text-muted) !important;
+}
+
+/* 3. Level Map UI */
+.px-hero-banner, .px-stats-bar {
+  background-color: var(--panel-bg) !important;
+  background-image: none !important;
+  border: 4px solid var(--panel-border) !important;
+  box-shadow: 6px 6px 0 var(--shadow-color) !important;
+  border-radius: 0 !important;
+  color: var(--text-main) !important;
+}
+.px-title, .px-title span, .px-stat-icon, .px-stat-text, .px-stat-label {
+  color: var(--text-main) !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+}
+
+/* 4. Profile UI */
+.prof-v2-hero {
+  background: var(--panel-bg) !important;
+  border: 4px solid var(--panel-border) !important;
+  box-shadow: 6px 6px 0 var(--shadow-color) !important;
+  color: var(--text-main) !important;
+  border-radius: 0 !important;
+}
+.prof-v2-hero h2 {
+  color: var(--text-main) !important;
+  text-shadow: none !important;
+}
+
+/* 5. Dashboard Specifics */
+.dash-v2-greeting h1 {
+  color: var(--text-invert) !important;
+  text-shadow: 4px 4px 0 var(--shadow-invert) !important;
+  -webkit-text-stroke: 2px var(--shadow-invert) !important;
+}
+.v2-mission-banner {
+  background-color: var(--panel-bg) !important;
+  background-image: none !important;
+  border: 4px solid var(--panel-border) !important;
+  box-shadow: 6px 6px 0 var(--shadow-color) !important;
+  border-radius: 0 !important;
+  padding: 20px !important;
+  margin-bottom: 20px !important;
+}
+.v2-mission-title {
+  color: var(--text-main) !important;
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 16px !important;
+  margin-bottom: 10px !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+}
+.v2-mission-subtitle {
+  color: var(--text-muted) !important;
+  margin-bottom: 20px !important;
+}
+.daily-v3-header {
+  border-bottom: 4px solid var(--panel-border);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+}
+.daily-v3-q, .px-q-text, .arena-question-v3 {
+  color: var(--text-main) !important;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+.v2-stat-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 15px !important;
+}
+.v2-stat-card {
+  flex: 1 !important;
+  min-width: 120px !important;
+}
+.v2-eyebrow {
+  color: var(--text-main) !important;
+}
+
+/* Forced Overrides for Profile Page */
+#root .prof-v2-stat-val, 
+#root .prof-v2-stat-lbl, 
+#root .prof-v2-stat-icon, 
+#root .prof-v2-xp-info span,
+#root .prof-v2-meta,
+#root .prof-v2-name {
+  color: var(--text-main) !important;
+  font-family: 'Press Start 2P', monospace !important;
+  text-shadow: none !important;
+}
+
+#root .prof-v2-xp-bar {
+  background-color: var(--panel-bg) !important;
+  border: 4px solid var(--panel-border) !important;
+  border-radius: 0 !important;
+  height: 20px !important;
+  margin-top: 10px;
+}
+
+#root .prof-v2-xp-fill {
+  background-color: var(--text-main) !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+}
+
+#root .prof-v2-name-row {
+  margin-bottom: 10px;
+}
+
+/* Forced Overrides for Level Map Panel visibility */
+#root .px-hero-banner, #root .px-stats-bar, #root .px-legend-bar {
+  margin: 10px 0 !important;
+  background-color: var(--panel-bg) !important;
+  border: 4px solid var(--panel-border) !important;
+  box-shadow: 6px 6px 0 var(--shadow-color) !important;
+}
+
+#root .px-leg {
+  color: var(--text-main) !important;
+}
+
+/* Theme Button Override */
+#root .theme-btn::after {
+  content: none !important;
+}
+
+/* Auth and Home Page overrides */
+#root .auth-container, #root .un-box, #root .q-box {
+  background-color: var(--panel-bg) !important;
+  background-image: none !important;
+  border: 4px solid var(--panel-border) !important;
+  box-shadow: 6px 6px 0 var(--shadow-color) !important;
+  border-radius: 0 !important;
+}
+
+#root .un-input {
+  background: var(--bg-color-1) !important;
+  border: 2px solid var(--panel-border) !important;
+  color: var(--text-main) !important;
+  font-family: 'Press Start 2P', monospace !important;
+  border-radius: 0 !important;
+}
+
+#root .auth-logo-text {
+  color: var(--text-main) !important;
+  font-family: 'Press Start 2P', monospace !important;
+  text-shadow: none !important;
+}
+
+#root .avatar-option.selected {
+  border: 4px solid var(--text-main) !important;
+  background: var(--panel-bg) !important;
+}
+
+#root .avatar-option {
+  border: 4px solid var(--panel-border) !important;
+  background: var(--bg-color-1) !important;
+  border-radius: 0 !important;
+}
+
+#root .avatar-label {
+  color: var(--text-main) !important;
+  font-family: 'Press Start 2P', monospace !important;
+}
+
+/* Fix Theme Button Overflow */
+#root .theme-btn {
+  width: auto !important;
+  height: auto !important;
+  min-width: unset !important;
+  min-height: unset !important;
+  display: inline-block;
+  white-space: nowrap;
+}

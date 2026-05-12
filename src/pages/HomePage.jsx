@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { LANGUAGES } from "../utils/data";
 import { getCurrentUserName } from "../services/storage";
+import { SpaceshipSprite } from "../components/PixelSprites";
 
 export default function HomePage() {
   const [filter, setFilter] = useState("all");
@@ -14,11 +15,8 @@ export default function HomePage() {
     <div className="home-root">
       <div className="stars" />
       <nav id="navbar">
-        <div className="nav-logo">
-          <svg viewBox="0 0 34 40">
-            <path d="M17 0 L34 10 L34 30 L17 40 L0 30 L0 10 Z" fill="var(--cyan)" opacity="0.2" />
-            <path d="M17 5 L30 13 L30 27 L17 35 L4 27 L4 13 Z" fill="var(--cyan)" />
-          </svg>
+        <div className="nav-logo" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <SpaceshipSprite size={2} />
           <div className="logo-text">
             CODE<span>CREW</span>
             <br />
@@ -55,7 +53,7 @@ export default function HomePage() {
 
       <section id="hero">
         <div className="hero-content">
-          <div className="hero-badge">🚀 SEASON 1 NOW LIVE</div>
+          <div className="hero-badge">SEASON 1 NOW LIVE</div>
           <h1 className="hero-title">
             <span className="highlight">CODE</span> YOUR WAY
             <br />
@@ -107,7 +105,7 @@ export default function HomePage() {
             <Link to={`/levels/${lang.slug}`} className="lang-card-link" key={lang.id} style={{ textDecoration: 'none' }}>
               <div className="lang-card" style={{ animationDelay: '0.1s', height: '100%' }}>
                 <div className="card-thumb-bg" style={{ height: '160px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(255,255,255,0.02)', borderRadius: '14px 14px 0 0' }}>
-                  <span style={{ fontSize: "4.5rem" }}>{lang.emoji}</span>
+                  <span style={{ fontSize: "4.5rem" }}>{lang.name.substring(0,2).toUpperCase()}</span>
                 </div>
                 <div className="card-body" style={{ padding: '1.5rem', background: 'var(--card)', borderRadius: '0 0 14px 14px', border: '1px solid var(--border)', borderTop: 'none' }}>
                   <div className="card-lang" style={{ fontFamily: "'Press Start 2P'", fontSize: '.8rem', marginBottom: '.8rem', color: 'var(--white)' }}>{lang.name}</div>
@@ -126,8 +124,8 @@ export default function HomePage() {
           <h2 className="section-title">READY TO LEVEL UP?</h2>
           <p className="section-desc" style={{ marginBottom: '2.5rem' }}>Join 10,000+ crewmates already solving puzzles.</p>
           <div style={{ display: "flex", gap: "1.5rem", justifyContent: "center", flexWrap: "wrap" }}>
-            <Link to="/auth?signup=true" className="btn-main">🚀 JOIN THE CREW</Link>
-            <a href="#languages" className="btn-main red">📋 VIEW MISSIONS</a>
+            <Link to="/auth?signup=true" className="btn-main">JOIN THE CREW</Link>
+            <a href="#languages" className="btn-main red">VIEW MISSIONS</a>
           </div>
         </div>
       </section>

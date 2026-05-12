@@ -59,7 +59,7 @@ export default function AuthPage() {
   };
 
   return (
-    <div id="authScreen" style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "100vh", width: "100%", background: "var(--bg)" }}>
+    <div id="authScreen" style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "100vh", width: "100%", background: "transparent" }}>
       {step === "auth" && (
         <div className="auth-container">
           <div className="auth-logo">

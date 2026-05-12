@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import { useGame } from "../../context/GameContext";
+import { SpaceshipSprite, AlienSprite, HeartSprite, CloudSprite, StarSprite } from "../PixelSprites";
 
 export default function ChallengeModal({ challenge, language, onClose }) {
   const [answer, setAnswer] = useState(challenge.starterCode || "");
   const [showHint, setShowHint] = useState(false);
-  const [feedback, setFeedback] = useState(null); // { type: 'ok' | 'fail', text: string }
+  const [feedback, setFeedback] = useState(null);
   const { completeRoom, playSound } = useGame();
 
   const handleSubmit = () => {
@@ -13,17 +14,14 @@ export default function ChallengeModal({ challenge, language, onClose }) {
       challenge.correctAnswer.trim().replace(/\s+/g, " ");
 
     if (isCorrect) {
-      setFeedback({
-        type: "ok",
-        text: `✓ SYSTEM ACCESS GRANTED (+${challenge.xpReward} XP)`,
-      });
+      setFeedback({ type: "ok", text: "CONGRATS!" });
       playSound("success");
       setTimeout(() => {
         completeRoom(language, challenge.id, challenge.xpReward);
         onClose();
-      }, 1500);
+      }, 2000);
     } else {
-      setFeedback({ type: "fail", text: "✖ ACCESS DENIED: SYNTAX ERROR" });
+      setFeedback({ type: "fail", text: "INVASION!" });
       playSound("failure");
       setTimeout(() => setFeedback(null), 2500);
     }
@@ -31,79 +29,100 @@ export default function ChallengeModal({ challenge, language, onClose }) {
 
   return (
     <div className="overlay open" id="pzOverlay" onClick={(e) => e.target.id === "pzOverlay" && onClose()}>
-      <div className="pz-box">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: ".9rem" }}>
-          <div>
-            <div className="pz-tag" id="pzTag">
-              {language.toUpperCase()} • {challenge.room.toUpperCase()}
-            </div>
-            <div className="pz-title" id="pzTitle">
-              {challenge.title}
-            </div>
-          </div>
-          <button
-            className="btn-p btn-red"
-            style={{ padding: ".4rem .85rem", fontSize: ".34rem", flexShrink: 0, marginLeft: "1rem" }}
-            onClick={onClose}
-          >
-            ✕ CLOSE
-          </button>
-        </div>
-        <div className="pz-desc" id="pzDesc">
-          {challenge.description}
-        </div>
-        <label
-          style={{
-            fontFamily: "'Press Start 2P'",
-            fontSize: ".36rem",
-            color: "var(--grey)",
-            display: "block",
-            marginBottom: ".38rem",
-          }}
-        >
-          YOUR ANSWER:
-        </label>
+      <div className={`px-modal ${feedback ? 'blue-modal' : ''}`}>
         
-        {challenge.type === "mcq" ? (
-          <div className="mcq-opts-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '.6rem', marginBottom: '1.2rem' }}>
-            {challenge.options.map((opt, i) => (
-              <button
-                key={opt}
-                className={`nav-btn ${answer === opt ? "active" : ""}`}
-                onClick={() => setAnswer(opt)}
-                style={{ width: '100%', fontSize: '.42rem', padding: '.6rem' }}
-              >
-                <span style={{ opacity: 0.5, marginRight: '6px' }}>{String.fromCharCode(65 + i)}.</span> {opt}
-              </button>
-            ))}
+        {/* Feedback overlay */}
+        {feedback && (
+          <div className="px-fb-view" style={{ textAlign: 'center', padding: '20px' }}>
+            {feedback.type === "ok" ? (
+               <div className="sprite-float" style={{ marginBottom: '20px' }}>
+                 <SpaceshipSprite size={8} />
+               </div>
+            ) : (
+               <div className="sprite-float" style={{ marginBottom: '20px' }}>
+                 <AlienSprite size={8} />
+               </div>
+            )}
+            <h1 className="px-modal-title" style={{ fontSize: '32px', marginBottom: '10px' }}>{feedback.text}</h1>
+            <div className="px-hearts" style={{ marginBottom: '20px' }}>
+              <HeartSprite size={3} />
+              <HeartSprite size={3} />
+              <HeartSprite size={3} />
+            </div>
+            {feedback.type === "fail" && (
+              <button className="px-fb-btn" onClick={() => setFeedback(null)} style={{ background: '#FFF', color: '#000', border: '4px solid #000', boxShadow: '4px 4px 0 #000', padding: '15px 30px', fontFamily: "'Press Start 2P'"}}>TRY AGAIN</button>
+            )}
           </div>
-        ) : (
-          <textarea
-            className="code-inp"
-            id="pzAns"
-            placeholder="Write your answer or code here..."
-            value={answer}
-            onChange={(e) => setAnswer(e.target.value)}
-          ></textarea>
         )}
 
-        <div style={{ display: "flex", gap: ".55rem", flexWrap: "wrap", marginBottom: ".4rem" }}>
-          <button className="hint-btn" onClick={() => setShowHint(true)}>
-            💡 HINT
-          </button>
-          <button className="btn-p" style={{ fontSize: ".4rem", padding: ".52rem 1.1rem" }} onClick={handleSubmit}>
-            ✓ SUBMIT
-          </button>
+        {!feedback && (
+          <>
+            {/* Header */}
+            <div className="px-modal-head" style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <SpaceshipSprite size={3} />
+                <h1 className="px-modal-title" style={{ fontSize: '18px', margin: 0 }}>QUIZ PIXEL SPACESHIP</h1>
+              </div>
+              <button className="px-modal-close" onClick={onClose} style={{ background: 'transparent', border: 'none', color: '#FFF', fontSize: '20px', cursor: 'pointer', fontFamily: "'Press Start 2P'" }}>X</button>
+            </div>
+            
+            <div className="px-hearts" style={{ justifyContent: 'center', marginBottom: '20px' }}>
+               <HeartSprite size={3} />
+               <HeartSprite size={3} />
+               <HeartSprite size={3} />
+               <HeartSprite size={3} />
+               <HeartSprite size={3} />
+            </div>
+
+        {/* Title */}
+        <h2 className="px-modal-title">{challenge.title}</h2>
+
+        {/* Question section */}
+        <div className="px-modal-question">
+          <div className="px-q-label">PIXEL QUIZ</div>
+          <div className="px-q-text">{challenge.description}</div>
         </div>
-        {showHint && (
-          <div className="hint-box" id="hintBox" style={{ display: "block" }}>
-            {challenge.hints[0]}
+
+        {/* Answer section */}
+        {challenge.type === "mcq" ? (
+          <div className="px-opts-grid">
+            {challenge.options.map((opt, i) => {
+              const letters = ["A", "B", "C", "D"];
+              return (
+                <button
+                  key={opt}
+                  className={`px-opt-btn ${answer === opt ? "selected" : ""}`}
+                  onClick={() => setAnswer(opt)}
+                >
+                  <div className="px-checkbox"></div>
+                  <span className="px-opt-text">{opt}</span>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="px-code-wrap">
+            <div className="px-code-label">YOUR ANSWER:</div>
+            <textarea
+              className="px-code-input"
+              placeholder="Write your answer or code here..."
+              value={answer}
+              onChange={(e) => setAnswer(e.target.value)}
+            ></textarea>
           </div>
         )}
-        {feedback && (
-          <div className={`pz-fb ${feedback.type}`} id="pzFb" style={{ display: "block" }}>
-            {feedback.text}
+
+        {/* Actions */}
+        <div className="px-modal-actions" style={{ display: 'flex', gap: '10px', marginTop: '20px', justifyContent: 'center' }}>
+          <button className="px-submit-btn" onClick={handleSubmit} style={{ background: '#FFF', color: '#000', border: '4px solid #000', boxShadow: '4px 4px 0 #000', padding: '15px 30px', fontFamily: "'Press Start 2P'"}}>SUBMIT</button>
+        </div>
+
+        {showHint && (
+          <div className="px-hint-box" style={{ background: '#FFF', padding: '10px', border: '4px solid #000', marginTop: '15px', color: '#000' }}>
+            <span className="px-hint-icon">HINT:</span> {challenge.hints[0]}
           </div>
+        )}
+          </>
         )}
       </div>
     </div>

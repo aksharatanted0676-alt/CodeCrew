@@ -1,105 +1,188 @@
+const Q = (q,o,a,e) => ({q,o,a,e});
+
 export const mcqData = {
   python: {
     easy: [
-      { q: "What is the output of print(2 ** 3)?", o: ["6", "8", "9", "12"], a: "8", e: "2 ** 3 is 2 raised to the power of 3." },
-      { q: "Which keyword is used for functions?", o: ["func", "def", "define", "function"], a: "def", e: "Python uses 'def' to define functions." },
-      { q: "What is the output of print(len('ABC'))?", o: ["2", "3", "4", "Error"], a: "3", e: "len() returns the number of characters in a string." },
-      { q: "How do you start a comment in Python?", o: ["//", "/*", "#", "--"], a: "#", e: "# is used for single-line comments." },
-      { q: "Which data type is 'True'?", o: ["int", "string", "bool", "float"], a: "bool", e: "True and False are boolean values." }
+      Q("What is the output of print(2 ** 3)?",["6","8","9","12"],"8","2**3 = 8."),
+      Q("Which keyword defines a function?",["func","def","define","function"],"def","Python uses 'def'."),
+      Q("What is print(len('ABC'))?",["2","3","4","Error"],"3","len() counts characters."),
+      Q("How to start a comment?",["//","/*","#","--"],"#","# for comments."),
+      Q("Which type is 'True'?",["int","string","bool","float"],"bool","True/False are bool.")
     ],
     medium: [
-      { q: "What is the result of 10 // 3?", o: ["3.33", "3", "4", "3.0"], a: "3", e: "Floor division returns the integer part." },
-      { q: "What does 'self' refer to in a class?", o: ["The class itself", "The parent class", "The instance of the class", "Global scope"], a: "The instance of the class", e: "self represents the specific object instance." },
-      { q: "Which method adds an element to the end of a list?", o: ["add()", "push()", "append()", "insert()"], a: "append()", e: "append() adds a single element to the end." }
+      Q("Result of 10 // 3?",["3.33","3","4","3.0"],"3","Floor division."),
+      Q("What does 'self' refer to?",["The class","Parent class","Instance of class","Global"],"Instance of class","self = instance."),
+      Q("Which adds to end of list?",["add()","push()","append()","insert()"],"append()","append() adds to end."),
+      Q("What is a list comprehension?",["A loop","Concise list creation","A class","A module"],"Concise list creation","[x for x in range(5)]."),
+      Q("What does 'pass' do?",["Exits loop","Does nothing","Returns None","Skips iteration"],"Does nothing","pass is a no-op placeholder.")
     ],
     hard: [
-      { q: "What is a decorator?", o: ["A class method", "A function modifier", "A variable type", "A loop type"], a: "A function modifier", e: "Decorators wrap functions to modify behavior." },
-      { q: "What is __init__ in Python?", o: ["A constructor", "A destructor", "A loop", "A module"], a: "A constructor", e: "__init__ initializes new objects." }
+      Q("What is a decorator?",["A class method","A function modifier","A variable type","A loop"],"A function modifier","Decorators wrap functions."),
+      Q("What is __init__?",["A constructor","A destructor","A loop","A module"],"A constructor","__init__ initializes objects."),
+      Q("What is a generator?",["A list","A function with yield","A class","A decorator"],"A function with yield","Generators yield values lazily."),
+      Q("What does *args do?",["Named args","Variable positional args","Default args","Keyword args"],"Variable positional args","*args captures extra positional args."),
+      Q("What is GIL?",["A library","Global Interpreter Lock","A data type","A framework"],"Global Interpreter Lock","GIL prevents true multithreading.")
     ]
   },
   javascript: {
     easy: [
-      { q: "Which keyword is for constants?", o: ["var", "let", "const", "fixed"], a: "const", e: "const declares variables that cannot be reassigned." },
-      { q: "What is 2 + '2' in JS?", o: ["4", "22", "NaN", "Error"], a: "22", e: "Numbers are coerced to strings during addition with strings." },
-      { q: "How to write an arrow function?", o: ["=>", "->", "=>{}", "function=>"], a: "=>", e: "Arrow functions use the => syntax." },
-      { q: "What is the value of 'null' type?", o: ["object", "null", "undefined", "number"], a: "object", e: "Historically, typeof null is 'object' in JS." },
-      { q: "Which operator checks equality and type?", o: ["==", "===", "=", "!="], a: "===", e: "=== is the strict equality operator." }
+      Q("Which keyword is for constants?",["var","let","const","fixed"],"const","const can't be reassigned."),
+      Q("What is 2 + '2' in JS?",["4","22","NaN","Error"],"22","String concatenation wins."),
+      Q("Which checks equality and type?",["==","===","=","!="],"===","Strict equality."),
+      Q("What is typeof null?",["object","null","undefined","number"],"object","Historical JS quirk."),
+      Q("How to declare a variable?",["var","let","const","All of these"],"All of these","var, let, const all work.")
     ],
     medium: [
-      { q: "What is the Event Loop?", o: ["A way to loop arrays", "A concurrency model", "A math function", "A debugger"], a: "A concurrency model", e: "The Event Loop handles asynchronous callbacks." },
-      { q: "What does 'this' refer to in a global arrow function?", o: ["The function", "The window object", "null", "undefined"], a: "The window object", e: "In non-strict mode, it's the global object." }
+      Q("What is the Event Loop?",["Loop arrays","Concurrency model","Math function","Debugger"],"Concurrency model","Handles async callbacks."),
+      Q("What is 'this' in arrow fn?",["The function","Enclosing scope","null","undefined"],"Enclosing scope","Arrow fns inherit 'this'."),
+      Q("What is a Promise?",["A callback","Async result wrapper","A loop","A variable"],"Async result wrapper","Promises handle async ops."),
+      Q("What does Array.map() do?",["Filters array","Transforms each element","Sorts array","Finds element"],"Transforms each element","map returns new transformed array."),
+      Q("What is NaN === NaN?",["true","false","Error","undefined"],"false","NaN is not equal to itself.")
     ],
     hard: [
-      { q: "What is a closure?", o: ["A function with access to its outer scope", "A way to close browser", "A private variable", "A callback"], a: "A function with access to its outer scope", e: "Closures allow access to outer variables after a function returns." }
+      Q("What is a closure?",["Fn with outer scope access","Close browser","Private var","Callback"],"Fn with outer scope access","Closures retain outer scope."),
+      Q("What is prototypal inheritance?",["Class-based","Object delegates to prototype","Copying props","None"],"Object delegates to prototype","JS uses prototype chain."),
+      Q("What is the temporal dead zone?",["Memory leak","let/const before declaration","A timeout","Event phase"],"let/const before declaration","TDZ prevents early access."),
+      Q("What does Symbol() create?",["A string","A unique identifier","A number","An object"],"A unique identifier","Symbols are unique primitives."),
+      Q("What is event delegation?",["Direct binding","Parent handles child events","Async events","None"],"Parent handles child events","Uses event bubbling.")
     ]
   },
   java: {
     easy: [
-      { q: "Which keyword is used for a class?", o: ["struct", "class", "obj", "type"], a: "class", e: "Java uses 'class' keyword." }
+      Q("Which keyword defines a class?",["struct","class","obj","type"],"class","Java uses 'class'."),
+      Q("What prints output in Java?",["print()","echo()","System.out.println()","console.log()"],"System.out.println()","Standard Java output."),
+      Q("Which is a primitive type?",["String","int","Array","Object"],"int","int is primitive."),
+      Q("What is the entry point?",["start()","main()","init()","run()"],"main()","public static void main."),
+      Q("Which keyword prevents inheritance?",["static","final","private","abstract"],"final","final class can't be extended.")
     ],
     medium: [
-      { q: "What is inheritance?", o: ["Copying code", "Creating subclasses", "Loops", "Private data"], a: "Creating subclasses", e: "Inheritance allows one class to derive from another." }
+      Q("What is inheritance?",["Copying code","Creating subclasses","Loops","Private data"],"Creating subclasses","Subclass derives from superclass."),
+      Q("What is polymorphism?",["Many forms","One type","Static method","A loop"],"Many forms","Same interface, different behavior."),
+      Q("What is an interface?",["A class","Abstract method collection","A variable","A package"],"Abstract method collection","Interfaces define contracts."),
+      Q("What does 'static' mean?",["Instance-level","Class-level","Private","Final"],"Class-level","Belongs to class not instance."),
+      Q("What is autoboxing?",["Manual casting","Auto primitive to wrapper","A design pattern","Error handling"],"Auto primitive to wrapper","int -> Integer automatically.")
     ],
     hard: [
-      { q: "What is JVM?", o: ["Java Variable Manager", "Java Virtual Machine", "Just Variable Machine", "None"], a: "Java Virtual Machine", e: "JVM executes Java bytecode." },
-      { q: "Which class is the root of all classes in Java?", o: ["Object", "System", "Main", "Root"], a: "Object", e: "Every class in Java inherits from the Object class." },
-      { q: "What is an abstract class?", o: ["Cannot be instantiated", "Has no methods", "Is always static", "None"], a: "Cannot be instantiated", e: "Abstract classes are blueprints that cannot be turned into objects directly." }
+      Q("What is JVM?",["Java Variable Manager","Java Virtual Machine","Just Variable Machine","None"],"Java Virtual Machine","JVM executes bytecode."),
+      Q("What is an abstract class?",["Cannot be instantiated","Has no methods","Always static","None"],"Cannot be instantiated","Blueprint class."),
+      Q("What is the diamond problem?",["Memory issue","Multiple inheritance ambiguity","Null pointer","Threading"],"Multiple inheritance ambiguity","Solved with interfaces."),
+      Q("What are generics?",["Generic classes","Type parameters","Wildcards","All of these"],"All of these","Generics enable type safety."),
+      Q("What is reflection?",["Mirror class","Runtime class inspection","Error handling","Logging"],"Runtime class inspection","Inspect classes at runtime.")
     ]
   },
   cpp: {
     easy: [
-      { q: "Who created C++?", o: ["Bjarne Stroustrup", "Dennis Ritchie", "James Gosling", "Guido van Rossum"], a: "Bjarne Stroustrup", e: "C++ was developed by Bjarne Stroustrup at Bell Labs." },
-      { q: "Which operator is used for input?", o: ["<<", ">>", "<", ">"], a: ">>", e: "cin uses >> to read input." }
+      Q("Who created C++?",["Bjarne Stroustrup","Dennis Ritchie","James Gosling","Guido"],"Bjarne Stroustrup","Created at Bell Labs."),
+      Q("Which operator for input?",["<<",">>","<",">"],">>","cin >> var."),
+      Q("Which header for I/O?",["stdio.h","iostream","conio.h","io.h"],"iostream","#include <iostream>."),
+      Q("What is cout?",["Input object","Output object","A function","A variable"],"Output object","cout << outputs data."),
+      Q("How to end a statement?",[".",":",";"," "],";" ,"Semicolons end statements.")
     ],
     medium: [
-      { q: "What is a pointer?", o: ["A value", "A memory address", "A function", "A loop"], a: "A memory address", e: "Pointers store the memory address of another variable." }
+      Q("What is a pointer?",["A value","Memory address","A function","A loop"],"Memory address","Stores address of variable."),
+      Q("What is a reference?",["A copy","An alias","A pointer","A class"],"An alias","Alias for existing variable."),
+      Q("What is STL?",["Standard Template Library","Simple Type Library","Static Thread Library","None"],"Standard Template Library","Contains containers & algorithms."),
+      Q("What is operator overloading?",["Redefining operators","Creating operators","Deleting operators","None"],"Redefining operators","Custom behavior for operators."),
+      Q("What is a constructor?",["Destructor","Init method on creation","A loop","A template"],"Init method on creation","Called when object is created.")
     ],
     hard: [
-      { q: "What is a virtual function?", o: ["A function that doesn't exist", "A function for polymorphism", "A static function", "A private function"], a: "A function for polymorphism", e: "Virtual functions allow for dynamic dispatch in derived classes." }
+      Q("What is a virtual function?",["Doesn't exist","For polymorphism","Static function","Private function"],"For polymorphism","Enables dynamic dispatch."),
+      Q("What is RAII?",["A library","Resource Acquisition Is Initialization","A pattern","None"],"Resource Acquisition Is Initialization","Ties resource to object lifetime."),
+      Q("What is a smart pointer?",["Raw pointer","Auto-managed pointer","A reference","None"],"Auto-managed pointer","unique_ptr, shared_ptr."),
+      Q("What is multiple inheritance?",["Single parent","Multiple parent classes","Interface only","None"],"Multiple parent classes","Class inherits from many."),
+      Q("What is a template?",["A class","Generic programming","A macro","A typedef"],"Generic programming","Templates enable generics in C++.")
     ]
   },
   html: {
     easy: [
-      { q: "What does HTML stand for?", o: ["HyperText Markup Language", "HighText Machine Language", "HyperText Main links", "None"], a: "HyperText Markup Language", e: "HTML is the standard markup language for documents designed to be displayed in a web browser." }
+      Q("What does HTML stand for?",["HyperText Markup Language","HighText Machine Language","HyperText Main Links","None"],"HyperText Markup Language","Standard markup language."),
+      Q("Which tag for largest heading?",["<h6>","<head>","<h1>","<heading>"],"<h1>","h1 is largest."),
+      Q("Which tag creates a link?",["<link>","<a>","<href>","<url>"],"<a>","<a href='url'>."),
+      Q("Which tag for images?",["<img>","<image>","<pic>","<photo>"],"<img>","<img src='url'>."),
+      Q("Which tag for a paragraph?",["<para>","<p>","<text>","<pg>"],"<p>","<p> for paragraphs.")
     ],
     medium: [
-      { q: "Which tag is used for the largest heading?", o: ["<h6>", "<head>", "<h1>", "<heading>"], a: "<h1>", e: "<h1> defines the most important heading." }
+      Q("What is semantic HTML?",["Styled HTML","Meaningful tags","JavaScript HTML","Old HTML"],"Meaningful tags","Tags like <article>, <nav>."),
+      Q("What does CSS stand for?",["Creative Style Sheets","Cascading Style Sheets","Computer Style Sheets","None"],"Cascading Style Sheets","Styles web pages."),
+      Q("What is flexbox?",["A grid","1D layout model","A framework","A tag"],"1D layout model","Flexible box layout."),
+      Q("What is the box model?",["Content+padding+border+margin","A CSS framework","A JS library","None"],"Content+padding+border+margin","Every element is a box."),
+      Q("Which property changes text color?",["font-color","text-color","color","fg-color"],"color","color: red;")
     ],
     hard: [
-      { q: "What is the purpose of the <canvas> element?", o: ["To display text", "To draw graphics via JS", "To play audio", "To create forms"], a: "To draw graphics via JS", e: "The <canvas> tag is used to draw graphics, on the fly, via scripting." }
+      Q("What is <canvas> for?",["Display text","Draw graphics via JS","Play audio","Create forms"],"Draw graphics via JS","Scripted graphics."),
+      Q("What is the shadow DOM?",["A dark theme","Encapsulated DOM tree","A JS framework","None"],"Encapsulated DOM tree","Scoped styles and markup."),
+      Q("What is specificity?",["CSS priority system","A JS concept","HTML attribute","None"],"CSS priority system","Determines which rule applies."),
+      Q("What is a media query?",["JS function","Responsive CSS rule","HTML tag","None"],"Responsive CSS rule","@media for breakpoints."),
+      Q("What is z-index?",["Font size","Stacking order","Opacity","Position"],"Stacking order","Controls element layering.")
     ]
   },
   c: {
     easy: [
-      { q: "Which function is the entry point in C?", o: ["start()", "main()", "init()", "go()"], a: "main()", e: "Every C program starts execution from the main() function." }
+      Q("Entry point in C?",["start()","main()","init()","go()"],"main()","Every C program starts at main()."),
+      Q("Which for formatted output?",["print()","printf()","cout","echo()"],"printf()","printf() outputs formatted text."),
+      Q("Which header for I/O?",["iostream","stdio.h","stdlib.h","io.h"],"stdio.h","#include <stdio.h>."),
+      Q("How to declare an integer?",["integer x","int x","num x","var x"],"int x","int is the type keyword."),
+      Q("Which ends a statement?",[".",":",";"," "],";" ,"Semicolons required.")
     ],
     medium: [
-      { q: "What is the size of an int in C?", o: ["2 bytes", "4 bytes", "Depends on compiler", "8 bytes"], a: "Depends on compiler", e: "The size of an int is typically 4 bytes on modern systems but can vary by platform." }
+      Q("Size of int in C?",["2 bytes","4 bytes","Depends on compiler","8 bytes"],"Depends on compiler","Typically 4 bytes but varies."),
+      Q("What is a struct?",["A function","User-defined type","A loop","A pointer"],"User-defined type","Groups different types."),
+      Q("What does malloc() do?",["Frees memory","Allocates memory","Copies memory","None"],"Allocates memory","Dynamic memory allocation."),
+      Q("What is a pointer?",["A value","Holds memory address","A function","An array"],"Holds memory address","Points to memory location."),
+      Q("What is recursion?",["A loop","Function calling itself","A struct","A macro"],"Function calling itself","Base case stops recursion.")
     ],
     hard: [
-      { q: "What is a dangling pointer?", o: ["A pointer to null", "A pointer to deleted memory", "An uninitialized pointer", "None"], a: "A pointer to deleted memory", e: "A dangling pointer points to a memory location that has been deallocated." }
+      Q("What is a dangling pointer?",["Null pointer","Pointer to deleted memory","Uninitialized pointer","None"],"Pointer to deleted memory","Points to freed memory."),
+      Q("What is a memory leak?",["Freed memory","Unreleased allocated memory","Stack overflow","None"],"Unreleased allocated memory","Allocated but never freed."),
+      Q("What is undefined behavior?",["A bug","Compiler-specific outcome","A warning","None"],"Compiler-specific outcome","No guaranteed result."),
+      Q("What is volatile keyword?",["Constant","Prevents optimization","A type","A macro"],"Prevents optimization","Tells compiler value may change."),
+      Q("What is a function pointer?",["A callback","Pointer to a function","A macro","None"],"Pointer to a function","Stores address of function.")
     ]
   },
   kotlin: {
     easy: [
-      { q: "Which keyword is used to declare a read-only variable?", o: ["var", "val", "const", "let"], a: "val", e: "val creates an immutable reference." }
+      Q("Read-only variable keyword?",["var","val","const","let"],"val","val is immutable."),
+      Q("Who developed Kotlin?",["Google","JetBrains","Oracle","Microsoft"],"JetBrains","JetBrains created Kotlin."),
+      Q("Kotlin runs on?",["Python VM","JVM","CLR",".NET"],"JVM","Compiles to JVM bytecode."),
+      Q("Print in Kotlin?",["print()","println()","echo()","System.out"],"println()","println() outputs with newline."),
+      Q("String template syntax?",["#{var}","${var}","%var","@var"],"${var}","$var or ${expr}.")
     ],
     medium: [
-      { q: "What is null safety in Kotlin?", o: ["Checking for nulls", "Preventing NPEs via types", "Ignoring nulls", "None"], a: "Preventing NPEs via types", e: "Kotlin's type system distinguishes between nullable and non-nullable types." }
+      Q("What is null safety?",["Checking nulls","Preventing NPEs via types","Ignoring nulls","None"],"Preventing NPEs via types","Type system prevents NPEs."),
+      Q("What is a data class?",["UI class","Class for holding data","Abstract class","Enum"],"Class for holding data","Auto equals/hashCode/toString."),
+      Q("What is 'when' expression?",["A loop","Switch replacement","If-else","Try-catch"],"Switch replacement","Pattern matching."),
+      Q("What is an extension function?",["Override","Add function to existing class","A lambda","A constructor"],"Add function to existing class","Extend without inheriting."),
+      Q("What is a coroutine?",["A thread","Lightweight async task","A class","A loop"],"Lightweight async task","Suspend and resume execution.")
     ],
     hard: [
-      { q: "What is a companion object?", o: ["A twin class", "A static-like object in a class", "A global object", "None"], a: "A static-like object in a class", e: "Companion objects provide static-like functionality within a class." }
+      Q("What is a companion object?",["Twin class","Static-like object in class","Global object","None"],"Static-like object in class","Provides static-like members."),
+      Q("What is a sealed class?",["Final class","Restricted class hierarchy","Abstract class","Data class"],"Restricted class hierarchy","Limited subclassing."),
+      Q("What is reified type?",["Erased type","Preserved generic type","A class","None"],"Preserved generic type","Available at runtime with inline."),
+      Q("What is delegation in Kotlin?",["Inheritance","Forwarding to another object","A loop","None"],"Forwarding to another object","'by' keyword for delegation."),
+      Q("What is inline function?",["Normal function","Function body inserted at call site","A lambda","None"],"Function body inserted at call site","Reduces lambda overhead.")
     ]
   },
   go: {
     easy: [
-      { q: "Who developed Go?", o: ["Google", "Facebook", "Microsoft", "Apple"], a: "Google", e: "Go (Golang) was created at Google." }
+      Q("Who developed Go?",["Google","Facebook","Microsoft","Apple"],"Google","Go created at Google."),
+      Q("File extension for Go?",["*.go","*.gol","*.golang","*.g"],"*.go","Go files end in .go."),
+      Q("How to declare variable?",["var x int","int x","let x","dim x"],"var x int","var keyword or :=."),
+      Q("Print in Go?",["print()","fmt.Println()","console.log()","echo()"],"fmt.Println()","fmt package for output."),
+      Q("What is := in Go?",["Assignment","Short variable declaration","Comparison","None"],"Short variable declaration","Declares and assigns.")
     ],
     medium: [
-      { q: "What is a goroutine?", o: ["A process", "A lightweight thread", "A function", "A loop"], a: "A lightweight thread", e: "Goroutines are managed by the Go runtime and are very efficient." }
+      Q("What is a goroutine?",["A process","Lightweight thread","A function","A loop"],"Lightweight thread","Managed by Go runtime."),
+      Q("What is a slice?",["An array","Dynamic view into array","A string","A map"],"Dynamic view into array","Flexible array wrapper."),
+      Q("What is defer?",["Skip function","Delay until return","A loop","Error handler"],"Delay until return","Deferred execution."),
+      Q("What is a map in Go?",["A function","Hash table key-value","An array","A struct"],"Hash table key-value","map[string]int{}."),
+      Q("What is an interface in Go?",["A class","Implicit method set","A struct","A package"],"Implicit method set","No explicit implements.")
     ],
     hard: [
-      { q: "What is a channel in Go?", o: ["A TV station", "A way to communicate between goroutines", "A data type", "None"], a: "A way to communicate between goroutines", e: "Channels allow goroutines to synchronize and exchange data safely." }
+      Q("What is a channel?",["TV station","Goroutine communication","Data type","None"],"Goroutine communication","Sync between goroutines."),
+      Q("What is select statement?",["Switch for channels","A loop","Error handling","None"],"Switch for channels","Multiplexes channel ops."),
+      Q("What is a mutex?",["A channel","Mutual exclusion lock","A goroutine","None"],"Mutual exclusion lock","sync.Mutex for locking."),
+      Q("What is context package?",["Logging","Cancellation and deadlines","Networking","None"],"Cancellation and deadlines","context.Context for control."),
+      Q("What is embedding in Go?",["Inheritance","Composition via struct embedding","A package","None"],"Composition via struct embedding","Promotes fields/methods.")
     ]
   }
 };
@@ -139,12 +222,7 @@ export const flashcardData = {
     { q: "What is final?", a: "Keyword to prevent override or reassignment." },
     { q: "What is abstract?", a: "Class that cannot be instantiated." },
     { q: "What is an interface?", a: "A collection of abstract methods." },
-    { q: "What is a thread?", a: "A lightweight process within a program." },
-    { q: "What is polymorphism?", a: "Ability of an object to take many forms." },
-    { q: "What is encapsulation?", a: "Wrapping data and code into a single unit." },
-    { q: "What is super?", a: "Keyword to refer to the parent class." },
-    { q: "What is try-catch?", a: "Blocks used for exception handling." },
-    { q: "What is a package?", a: "A grouping of related classes." }
+    { q: "What is polymorphism?", a: "Ability of an object to take many forms." }
   ],
   cpp: [
     { q: "What is a pointer?", a: "A variable that stores a memory address." },
@@ -156,28 +234,18 @@ export const flashcardData = {
     { q: "What is 'new' operator?", a: "Used for dynamic memory allocation." },
     { q: "What is 'delete'?", a: "Used to free dynamic memory." },
     { q: "What is a namespace?", a: "A declarative region for identifiers." },
-    { q: "What is multiple inheritance?", a: "Inheriting from more than one class." },
-    { q: "What is 'this' pointer?", a: "Refers to the current object instance." },
-    { q: "What is an inline function?", a: "Suggests the compiler expand the code at call site." },
-    { q: "What is cout?", a: "Object used for standard output." },
-    { q: "What is cin?", a: "Object used for standard input." },
-    { q: "What is #include?", a: "Preprocessor directive for header files." }
+    { q: "What is multiple inheritance?", a: "Inheriting from more than one class." }
   ],
   html: [
     { q: "What is HTML?", a: "HyperText Markup Language." },
-    { q: "What is a tag?", a: "Building blocks used for elements (e.g., <div>)." },
+    { q: "What is a tag?", a: "Building blocks used for elements." },
     { q: "What is the <body> tag?", a: "Contains the visible content of the page." },
     { q: "What is an attribute?", a: "Provides additional info about an element." },
     { q: "What is href?", a: "Attribute used for links (<a> tag)." },
-    { q: "What is alt attribute?", a: "Alternative text for images." },
     { q: "What is a semantic tag?", a: "A tag with meaning (e.g., <article>, <nav>)." },
     { q: "What is CSS?", a: "Cascading Style Sheets." },
-    { q: "What is a selector?", a: "Pattern used to select elements for styling." },
-    { q: "What is padding?", a: "Space inside the border of an element." },
-    { q: "What is margin?", a: "Space outside the border of an element." },
     { q: "What is flexbox?", a: "A 1D layout model for space distribution." },
     { q: "What is grid?", a: "A 2D layout system for rows and columns." },
-    { q: "What is Z-index?", a: "Controls the stacking order of elements." },
     { q: "What is media query?", a: "Used for responsive design based on viewport." }
   ],
   c: [
@@ -189,13 +257,8 @@ export const flashcardData = {
     { q: "What is free()?", a: "Deallocates dynamic memory." },
     { q: "What is a struct?", a: "A user-defined data type grouping different types." },
     { q: "What is an array?", a: "Collection of same-type elements." },
-    { q: "What is a string in C?", a: "An array of characters ending with \\0." },
     { q: "What is recursion?", a: "A function calling itself." },
-    { q: "What is a header file?", a: "File containing declarations (.h)." },
-    { q: "What is a macro?", a: "A fragment of code with a given name." },
-    { q: "What is 'static' in C?", a: "Preserves value across function calls." },
-    { q: "What is 'enum'?", a: "A user-defined type for named integer constants." },
-    { q: "What is the entry point?", a: "The main() function." }
+    { q: "What is a header file?", a: "File containing declarations (.h)." }
   ],
   kotlin: [
     { q: "What is Kotlin?", a: "A modern static language for JVM and Android." },
@@ -206,13 +269,8 @@ export const flashcardData = {
     { q: "What is an Extension Function?", a: "Adds functionality to existing classes." },
     { q: "What is a Coroutine?", a: "A lightweight thread for async tasks." },
     { q: "What is a Sealed Class?", a: "Restricts class hierarchies." },
-    { q: "What is a Primary Constructor?", a: "Part of the class header." },
-    { q: "What is 'init' block?", a: "Initializes code when an object is created." },
-    { q: "What is Smart Cast?", a: "Automatically casts type after check." },
     { q: "What is 'when' expression?", a: "Kotlin's replacement for switch-case." },
-    { q: "What is a Higher-Order Function?", a: "Function that takes or returns functions." },
-    { q: "What is a Companion Object?", a: "Singleton inside a class." },
-    { q: "What is JVM target?", a: "Kotlin compiles to JVM bytecode." }
+    { q: "What is a Companion Object?", a: "Singleton inside a class." }
   ],
   go: [
     { q: "What is Go?", a: "A compiled, concurrent language by Google." },
@@ -224,11 +282,6 @@ export const flashcardData = {
     { q: "What is a Pointer in Go?", a: "Stores address but no pointer arithmetic." },
     { q: "What is an Interface in Go?", a: "Implicitly implemented set of methods." },
     { q: "What is 'go' keyword?", a: "Starts a new goroutine." },
-    { q: "What is GOPATH?", a: "The workspace directory for Go projects." },
-    { q: "What is a Struct?", a: "A collection of fields." },
-    { q: "What is error handling in Go?", a: "Returning error as a value." },
-    { q: "What is a Package in Go?", a: "Directory of source files." },
-    { q: "What is 'make' function?", a: "Initializes slices, maps, and channels." },
-    { q: "What is 'iota'?", a: "Used for creating incrementing constants." }
+    { q: "What is a Struct?", a: "A collection of fields." }
   ]
 };
