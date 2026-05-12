@@ -3023,3 +3023,207 @@ body {
     cursor: pointer;
 }
 .notes-v3-status { font-family: 'Share Tech Mono'; font-size: 0.8rem; color: var(--grey); }
+
+/* ── MCQ BATTLE V3 ── */
+.mcq-v3-layout {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+.mcq-v3-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.mcq-v3-side {
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.card-box {
+    background: rgba(4, 8, 15, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+.cfg-panel-v3 {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.cfg-row-v3 {
+    display: flex;
+    gap: 1.5rem;
+}
+.cfg-group-v3 {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+.cfg-label-v3 {
+    font-family: 'Press Start 2P';
+    font-size: 0.45rem;
+    color: var(--grey);
+}
+.sel-v3 {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+}
+.num-row-v3 {
+    display: flex;
+    gap: 0.8rem;
+}
+.num-chip-v3 {
+    flex: 1;
+    padding: 0.6rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'Share Tech Mono';
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.num-chip-v3:hover { border-color: var(--cyan); }
+.num-chip-v3.active { background: rgba(0, 180, 216, 0.1); border-color: var(--cyan); color: var(--cyan); }
+.cyan-btn-v3 {
+    width: 200px;
+    background: linear-gradient(90deg, var(--cyan), #0077b6);
+    border: none;
+    color: #fff;
+    padding: 0.8rem;
+    border-radius: 20px;
+    font-family: 'Press Start 2P';
+    font-size: 0.55rem;
+    cursor: pointer;
+}
+
+.tips-panel-v3 { border-color: rgba(0, 180, 216, 0.3); }
+.v3-sec-lbl {
+    font-family: 'Press Start 2P';
+    font-size: 0.7rem;
+    color: var(--cyan);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.v3-tip-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding-left: 0.5rem;
+}
+.v3-tip-list li {
+    font-family: 'Share Tech Mono';
+    font-size: 1rem;
+    color: var(--grey);
+    position: relative;
+    padding-left: 1.2rem;
+}
+.v3-tip-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+}
+
+.snap-panel-v3 { padding: 1rem 0; }
+.snap-grid-v3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1rem 0;
+}
+.snap-box-v3 {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+}
+.sb-val {
+    font-family: 'Press Start 2P';
+    font-size: 1rem;
+    color: var(--cyan);
+    margin-bottom: 0.5rem;
+}
+.sb-lbl {
+    font-family: 'Share Tech Mono';
+    font-size: 0.8rem;
+    color: var(--grey);
+}
+.v3-snap-hint {
+    font-family: 'Share Tech Mono';
+    font-size: 0.9rem;
+    color: var(--grey);
+    text-align: center;
+}
+
+.brief-card-v3 { border-color: rgba(0, 180, 216, 0.2); }
+.brief-item-v3 {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-family: 'Share Tech Mono';
+    font-size: 0.9rem;
+    color: var(--grey);
+}
+.brief-item-v3 span:last-child { color: #fff; }
+.diff-val { color: var(--green) !important; }
+.brief-tip-v3 {
+    font-family: 'Share Tech Mono';
+    font-size: 0.85rem;
+    color: var(--grey);
+    margin-top: 1.5rem;
+    font-style: italic;
+}
+.empty-run-v3 {
+    padding: 2rem;
+    text-align: center;
+    font-family: 'Share Tech Mono';
+    font-size: 1rem;
+    color: var(--grey);
+}
+
+/* ── LEVEL MAP V3 UPDATES ── */
+.lvl-v3-lang-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+.lvl-v3-lang-lbl {
+    font-family: 'Share Tech Mono';
+    font-size: 0.85rem;
+    color: var(--grey);
+}
+.lvl-sel-v3 {
+    background: none;
+    border: none;
+    color: #fff;
+    padding: 0;
+    font-family: 'Share Tech Mono';
+}
+.lvl-v3-pg-stats {
+    font-family: 'Share Tech Mono';
+    font-size: 0.9rem;
+    color: var(--grey);
+}
+
+.v3-crew-pos {
+    filter: drop-shadow(0 0 5px var(--cyan));
+}
+.v3-room-box .v3-room-name.locked {
+    color: var(--grey);
+    opacity: 0.5;
+}

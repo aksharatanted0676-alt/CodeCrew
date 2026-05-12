@@ -1,12 +1,15 @@
 import React, { useEffect, useRef, useState } from "react";
 import { SHIP_ROOMS, CORRIDORS, SHIP_BASE_W, SHIP_BASE_H } from "../../data/shipMap";
 import { useGame } from "../../context/GameContext";
+import { getCurrentUser } from "../../services/storage";
 import ChallengeModal from "./ChallengeModal";
+import Crewmate from "../Crewmate";
 
 export default function ShipMap({ language, challenges }) {
   const { progress } = useGame();
   const [selectedChallenge, setSelectedChallenge] = useState(null);
   const [scale, setScale] = useState(1);
+  const [user] = useState(() => getCurrentUser());
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
 
@@ -92,10 +95,9 @@ export default function ShipMap({ language, challenges }) {
             const bx = rB.x + rB.w / 2, by = rB.y + rB.h / 2;
             return (
               <React.Fragment key={idx}>
-                <line x1={ax} y1={ay} x2={bx} y2={by} stroke="rgba(0,180,216,0.1)" strokeWidth="12" strokeLinecap="round" />
-                <line x1={ax} y1={ay} x2={bx} y2={by} stroke="rgba(0,180,216,0.4)" strokeWidth="2" strokeDasharray="5,5" />
-                {/* Lightning bolt icons on corridors */}
-                <text x={(ax+bx)/2} y={(ay+by)/2} fill="var(--cyan)" fontSize="12" textAnchor="middle" dominantBaseline="middle" style={{ opacity: 0.6 }}>⚡</text>
+                <line x1={ax} y1={ay} x2={bx} y2={by} stroke="rgba(0,180,216,0.2)" strokeWidth="4" strokeDasharray="8,8" />
+                <circle cx={(ax+bx)/2} cy={(ay+by)/2} r="8" fill="rgba(4,8,15,0.8)" stroke="var(--cyan)" strokeWidth="1" />
+                <text x={(ax+bx)/2} y={(ay+by)/2} fill="var(--cyan)" fontSize="8" textAnchor="middle" dominantBaseline="middle">⚡</text>
               </React.Fragment>
             );
           })}
@@ -106,6 +108,7 @@ export default function ShipMap({ language, challenges }) {
             const challenge = getChallengeForRoom(room.id);
             const isUnlocked = challenge ? unlockedIds.includes(challenge.id) : false;
             const isCompleted = challenge ? completedIds.includes(challenge.id) : false;
+            const isFirstRoom = room.id === "reactor";
 
             return (
               <div
@@ -122,16 +125,30 @@ export default function ShipMap({ language, challenges }) {
                 onClick={() => isUnlocked && setSelectedChallenge(challenge)}
               >
                 <div className="v3-room-box">
-                   {isUnlocked ? null : <div className="v3-room-lock">🔒</div>}
-                   <div className="v3-room-name">{room.name}</div>
-                   <div className="v3-room-stats">{isCompleted ? '1/1' : '0/1'} done</div>
-                   <div className="v3-room-dots">
-                      <div className={`v3-dot ${isCompleted ? 'done' : (isUnlocked ? 'active' : '')}`}></div>
-                      <div className="v3-dot"></div>
-                      <div className="v3-dot"></div>
-                      <div className="v3-dot"></div>
-                      <div className="v3-dot"></div>
-                   </div>
+                   {isUnlocked ? (
+                     <>
+                        <div className="v3-room-name">{room.name.toUpperCase()}</div>
+                        <div className="v3-room-stats">0/5 done</div>
+                        <div className="v3-room-dots">
+                           <div className="v3-dot active"></div>
+                           <div className="v3-dot"></div>
+                           <div className="v3-dot"></div>
+                           <div className="v3-dot"></div>
+                           <div className="v3-dot"></div>
+                        </div>
+                        {isFirstRoom && (
+                          <div className="v3-crew-pos" style={{ position: "absolute", bottom: "-10px", left: "-10px" }}>
+                             <Crewmate color={user?.avatarColor || "#c51111"} size={32} />
+                          </div>
+                        )}
+                     </>
+                   ) : (
+                     <>
+                        <div className="v3-room-lock">🔒</div>
+                        <div className="v3-room-name locked">{room.name.toUpperCase()}</div>
+                        <div className="v3-room-stats">LOCKED</div>
+                     </>
+                   )}
                 </div>
               </div>
             );

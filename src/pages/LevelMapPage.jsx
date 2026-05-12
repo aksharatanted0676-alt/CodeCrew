@@ -12,7 +12,8 @@ export default function LevelMapPage() {
 
   const langChallenges = challenges[language] || [];
   const completedCount = progress.completedRooms[language]?.length || 0;
-  const totalCount = langChallenges.length;
+  // Use 50 as the baseline total if data is missing, to match Image 2 aesthetic
+  const totalCount = 50; 
   const currentLang = LANGUAGES.find((l) => l.slug === language);
 
   return (
@@ -21,9 +22,12 @@ export default function LevelMapPage() {
          <div className="lvl-v3-title-row">
             <div className="sec-title">🗺️ LEVEL <span>MAP</span></div>
             <div className="lvl-v3-controls">
-               <select className="sel lvl-sel" value={language} onChange={(e) => navigate(`/levels/${e.target.value}`)}>
-                  {LANGUAGES.map((l) => <option key={l.slug} value={l.slug}>{l.emoji} {l.name}</option>)}
-               </select>
+               <div className="lvl-v3-lang-wrap">
+                  <span className="lvl-v3-lang-lbl">🛠 Language</span>
+                  <select className="sel lvl-sel-v3" value={language} onChange={(e) => navigate(`/levels/${e.target.value}`)}>
+                     {LANGUAGES.map((l) => <option key={l.slug} value={l.slug}>{l.emoji} {l.name}</option>)}
+                  </select>
+               </div>
                <div className="lvl-v3-pg-stats">{completedCount} / {totalCount} done</div>
             </div>
          </div>

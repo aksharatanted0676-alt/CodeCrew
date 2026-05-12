@@ -33,7 +33,6 @@ export default function Dashboard() {
   const [fcLang, setFcLang] = useState("python");
   const [fcIndex, setFcIndex] = useState(0);
   const [fcFlipped, setFcFlipped] = useState(false);
-  const [fcHistory, setFcHistory] = useState([]); // track got it / again
 
   // DAILY STATE
   const [dailyMCQ, setDailyMCQ] = useState(null);
@@ -60,7 +59,6 @@ export default function Dashboard() {
     }
   }, []);
 
-  // Timer logic
   useEffect(() => {
     const interval = setInterval(() => {
       const now = new Date();
@@ -217,52 +215,75 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* MCQ BATTLE PAGE */}
+      {/* MCQ BATTLE PAGE - Updated per Image 1 */}
       {activePage === "mcq" && (
         <div className="page active" id="page-mcq">
            <div className="sec-title">⚔️ MCQ <span>BATTLE</span></div>
            
            {mcqState === "config" && (
-             <div className="mcq-battle-layout">
-               <div className="mcq-config-main">
-                 <div className="card-box cfg-panel">
-                   <div className="cfg-group">
-                     <label className="cfg-label">LANGUAGE</label>
-                     <select className="sel" value={mcqConfig.lang} onChange={e => setMcqConfig({...mcqConfig, lang: e.target.value})}>
-                       {LANGUAGES.map(l => <option key={l.slug} value={l.slug}>{l.emoji} {l.name}</option>)}
-                     </select>
+             <div className="mcq-v3-layout">
+               <div className="mcq-v3-main">
+                 <div className="card-box cfg-panel-v3">
+                   <div className="cfg-row-v3">
+                      <div className="cfg-group-v3">
+                        <label className="cfg-label-v3">LANGUAGE</label>
+                        <select className="sel sel-v3" value={mcqConfig.lang} onChange={e => setMcqConfig({...mcqConfig, lang: e.target.value})}>
+                          {LANGUAGES.map(l => <option key={l.slug} value={l.slug}>{l.emoji} {l.name}</option>)}
+                        </select>
+                      </div>
+                      <div className="cfg-group-v3">
+                        <label className="cfg-label-v3">DIFFICULTY</label>
+                        <select className="sel sel-v3" value={mcqConfig.diff} onChange={e => setMcqConfig({...mcqConfig, diff: e.target.value})}>
+                          <option value="easy">🟢 Easy</option>
+                          <option value="medium">🟡 Medium</option>
+                          <option value="hard">🔴 Hard</option>
+                        </select>
+                      </div>
                    </div>
-                   <div className="cfg-group">
-                     <label className="cfg-label">DIFFICULTY</label>
-                     <select className="sel" value={mcqConfig.diff} onChange={e => setMcqConfig({...mcqConfig, diff: e.target.value})}>
-                       <option value="easy">🟢 Easy</option>
-                       <option value="medium">🟡 Medium</option>
-                       <option value="hard">🔴 Hard</option>
-                     </select>
-                   </div>
-                   <div className="cfg-group">
-                     <label className="cfg-label">NUMBER OF QUESTIONS</label>
-                     <div className="num-row">
+                   <div className="cfg-group-v3">
+                     <label className="cfg-label-v3">NUMBER OF QUESTIONS</label>
+                     <div className="num-row-v3">
                        {[5, 10, 15, 20, 40].map(n => (
-                         <button key={n} className={`num-chip ${mcqConfig.count === n ? 'active' : ''}`} onClick={() => setMcqConfig({...mcqConfig, count: n})}>{n}</button>
+                         <button key={n} className={`num-chip-v3 ${mcqConfig.count === n ? 'active' : ''}`} onClick={() => setMcqConfig({...mcqConfig, count: n})}>{n}</button>
                        ))}
                      </div>
                    </div>
-                   <button className="btn-p" style={{ width: '100%', marginTop: '1rem' }} onClick={startBattle}>▶ START BATTLE</button>
+                   <button className="btn-p cyan-btn-v3" onClick={startBattle}>▶ START BATTLE</button>
                  </div>
-                 <div className="battle-snapshot">
-                   <div className="snap-card"><div className="snap-val">{progress.xp}</div><div className="snap-lbl">TOTAL XP</div></div>
-                   <div className="snap-card"><div className="snap-val">{mcqStreak}</div><div className="snap-lbl">STREAK</div></div>
-                   <div className="snap-card"><div className="snap-val">{progress.level}</div><div className="snap-lbl">RANK LVL</div></div>
+
+                 <div className="card-box tips-panel-v3">
+                   <div className="v3-sec-lbl">MISSION TIPS</div>
+                   <ul className="v3-tip-list">
+                     <li>Speed matters – harder questions have shorter timers.</li>
+                     <li>Mixed mode is best for XP farming and real interview variety.</li>
+                     <li>Read first, then answer – avoid losing points to rushed clicks.</li>
+                   </ul>
+                 </div>
+
+                 <div className="snap-panel-v3">
+                   <div className="v3-sec-lbl">BATTLE SNAPSHOT</div>
+                   <div className="snap-grid-v3">
+                     <div className="snap-box-v3"><div className="sb-val">{progress.xp}</div><div className="sb-lbl">TOTAL XP</div></div>
+                     <div className="snap-box-v3"><div className="sb-val">{mcqStreak}</div><div className="sb-lbl">STREAK</div></div>
+                     <div className="snap-box-v3"><div className="sb-val">{progress.level}</div><div className="sb-lbl">RANK LVL</div></div>
+                   </div>
+                   <p className="v3-snap-hint">Aim for 80%+ to earn XP fast and keep your momentum.</p>
                  </div>
                </div>
-               <div className="mcq-side">
-                 <div className="card-box briefing-card">
-                   <div className="mcq-side-title">BATTLE BRIEFING</div>
-                   <div className="brief-row"><span>LANGUAGE</span><span>{LANGUAGES.find(l => l.slug === mcqConfig.lang)?.emoji} {mcqConfig.lang.toUpperCase()}</span></div>
-                   <div className="brief-row"><span>DIFFICULTY</span><span className={`diff-${mcqConfig.diff}`}>{mcqConfig.diff.toUpperCase()}</span></div>
-                   <div className="brief-row"><span>QUESTIONS</span><span>🚀 {mcqConfig.count}</span></div>
-                   <div className="brief-row"><span>XP REWARD</span><span>UP TO {mcqConfig.count * (mcqConfig.diff === "hard" ? 20 : 10)} XP</span></div>
+
+               <div className="mcq-v3-side">
+                 <div className="card-box brief-card-v3">
+                   <div className="v3-sec-lbl">BATTLE BRIEFING</div>
+                   <div className="brief-item-v3"><span>LANGUAGE</span><span>{LANGUAGES.find(l => l.slug === mcqConfig.lang)?.name}</span></div>
+                   <div className="brief-item-v3"><span>DIFFICULTY</span><span className="diff-val">{mcqConfig.diff.toUpperCase()}</span></div>
+                   <div className="brief-item-v3"><span>QUESTIONS</span><span>{mcqConfig.count}</span></div>
+                   <div className="brief-item-v3"><span>TIME / Q</span><span>45s</span></div>
+                   <div className="brief-item-v3"><span>XP REWARD</span><span>UP TO {mcqConfig.count * 10} XP</span></div>
+                   <p className="brief-tip-v3">Tip: Win fast, learn faster. Aim for 80%+ to build momentum.</p>
+                 </div>
+                 <div className="card-box run-card-v3">
+                   <div className="v3-sec-lbl">BEST RUN</div>
+                   <div className="empty-run-v3">No runs yet. Start your first battle.</div>
                  </div>
                </div>
              </div>
@@ -303,7 +324,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      {/* FLASHCARDS PAGE - Updated per Image 2 */}
+      {/* FLASHCARDS PAGE */}
       {activePage === "flashcards" && (
         <div className="page active" id="page-flashcards">
           <div className="sec-title">⚡ FLASHCARDS</div>
@@ -354,7 +375,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      {/* DAILY CHALLENGE PAGE - Updated per Image 3 */}
+      {/* DAILY CHALLENGE PAGE */}
       {activePage === "daily" && (
         <div className="page active" id="page-daily">
           <div className="sec-title">📅 DAILY <span>CHALLENGE</span></div>
@@ -395,7 +416,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      {/* NOTES PAGE - Updated per Image 4 */}
+      {/* NOTES PAGE */}
       {activePage === "notes" && (
         <div className="page active" id="page-notes">
           <div className="notes-v3-header">
