@@ -123,44 +123,155 @@ export default function Dashboard() {
       {/* Other pages (MCQ, Levels, Flashcards, etc.) should be similarly restored */}
       {/* For now, ensuring the main dashboard is 100% correct */}
       
+      {/* MCQ BATTLE PAGE */}
       {activePage === "mcq" && (
         <div className="page active" id="page-mcq">
            <div className="sec-title">⚔️ MCQ <span>BATTLE</span></div>
-           <p style={{ fontFamily: 'Share Tech Mono', color: 'var(--grey)' }}>Battle simulation coming soon to this terminal...</p>
+           <div className="card-box arena-container">
+             <div className="arena-header">
+               <div className="arena-stat">SCORE: <span id="mcqScore">0</span></div>
+               <div className="arena-stat">STREAK: <span id="mcqStreak">0</span></div>
+             </div>
+             <div className="arena-question">
+                <div className="q-tag">PYTHON • LEVEL 1</div>
+                <div className="q-text">What is the output of <code>print(2 ** 3)</code>?</div>
+                <div className="q-options">
+                  <button className="opt-btn">6</button>
+                  <button className="opt-btn">8</button>
+                  <button className="opt-btn">9</button>
+                  <button className="opt-btn">12</button>
+                </div>
+             </div>
+             <div className="arena-footer">
+               <button className="btn-p">START BATTLE</button>
+             </div>
+           </div>
         </div>
       )}
 
+      {/* LEVELS PAGE */}
+      {activePage === "levels" && (
+        <div className="page active" id="page-levels">
+          <div className="sec-title">🗺️ MISSION <span>MAPS</span></div>
+          <div className="lang-grid">
+            {LANGUAGES.map((l) => (
+              <div className="lang-card" key={l.slug} onClick={() => handleNavToMap(l.slug)}>
+                <div className="lang-card-hdr">
+                  <span className="lang-card-icon">{l.emoji}</span>
+                  <div className="lang-info">
+                    <div className="lang-card-name">{l.name}</div>
+                    <div className="lang-card-meta">{(progress.completedRooms[l.slug] || []).length} / {challenges[l.slug]?.length || 0} ROOMS</div>
+                  </div>
+                </div>
+                <div className="btn-out" style={{ marginTop: '1rem', width: '100%', textAlign: 'center' }}>ENTER MAP</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* FLASHCARDS PAGE */}
+      {activePage === "flashcards" && (
+        <div className="page active" id="page-flashcards">
+          <div className="sec-title">🃏 KNOWLEDGE <span>FLASHCARDS</span></div>
+          <div className="flashcard-container">
+            <div className="flashcard">
+              <div className="fc-front">
+                <div className="fc-icon">💡</div>
+                <div className="fc-text">What does 'API' stand for?</div>
+                <div className="fc-hint">Click to flip</div>
+              </div>
+            </div>
+            <div className="fc-controls">
+              <button className="btn-out">PREV</button>
+              <button className="btn-p">NEXT CARD</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* DAILY CHALLENGE PAGE */}
       {activePage === "daily" && (
         <div className="page active" id="page-daily">
           <div className="sec-title">📅 DAILY <span>CHALLENGE</span></div>
-          <div className="daily-hero">
-            <div className="d-badge">⚠ EMERGENCY MISSION</div>
-            <div className="d-q">Keep your streak alive!</div>
-            <button className="btn-p" onClick={() => {
-              // Logic to complete daily
-            }}>COMPLETE MISSION</button>
+          <div className="card-box daily-mission-box">
+            <div className="daily-status-badge">AVAILABLE</div>
+            <div className="daily-content">
+              <div className="daily-icon">🛸</div>
+              <h3 className="daily-q-title">Space-Time Complexity</h3>
+              <p className="daily-q-desc">Explain the difference between O(n) and O(log n) in your own words.</p>
+              <textarea className="daily-input" placeholder="Enter your response here..."></textarea>
+              <button className="btn-p" style={{ width: '100%' }}>SUBMIT LOG</button>
+            </div>
           </div>
         </div>
       )}
 
+      {/* NOTES PAGE */}
       {activePage === "notes" && (
         <div className="page active" id="page-notes">
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.1rem" }}>
+          <div className="notes-header">
             <div className="sec-title">📝 MY <span>NOTES</span></div>
-            <button className="btn-p" onClick={() => {}}>+ NEW NOTE</button>
+            <button className="btn-p" onClick={() => {
+              if(!noteTitle) return;
+              const newNote = { title: noteTitle, body: noteBody, date: new Date().toISOString() };
+              const updatedNotes = [newNote, ...notes];
+              setNotes(updatedNotes);
+              setNoteTitle("");
+              setNoteBody("");
+              upsertUser({ ...user, notes: updatedNotes });
+            }}>SAVE NOTE</button>
           </div>
-          <div className="notes-wrap">
-            <div className="notes-list">
+          <div className="notes-layout">
+            <div className="notes-sidebar">
               {notes.length === 0 ? (
-                <div style={{ fontFamily: "'Share Tech Mono'", fontSize: ".82rem", color: "var(--grey)", textAlign: "center", marginTop: "2rem" }}>No notes yet.</div>
+                <div className="empty-notes">No notes yet...</div>
               ) : (
-                notes.map((n, i) => <div key={i} className="note-item">{n.title}</div>)
+                notes.map((n, i) => (
+                  <div key={i} className="note-card" onClick={() => { setNoteTitle(n.title); setNoteBody(n.body); }}>
+                    <div className="nc-title">{n.title}</div>
+                    <div className="nc-date">{new Date(n.date).toLocaleDateString()}</div>
+                  </div>
+                ))
               )}
             </div>
-            <div className="note-ed">
-              <input className="nt-title" placeholder="NOTE TITLE..." value={noteTitle} onChange={e => setNoteTitle(e.target.value)} />
-              <textarea className="nt-body" placeholder="Write your notes here..." value={noteBody} onChange={e => setNoteBody(e.target.value)} />
+            <div className="note-editor-main">
+              <input 
+                className="note-input-title" 
+                placeholder="NOTE TITLE..." 
+                value={noteTitle} 
+                onChange={e => setNoteTitle(e.target.value)} 
+              />
+              <textarea 
+                className="note-input-body" 
+                placeholder="Start typing your mission log..." 
+                value={noteBody} 
+                onChange={e => setNoteBody(e.target.value)} 
+              />
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* CERTIFICATIONS PAGE */}
+      {activePage === "certs" && (
+        <div className="page active" id="page-certs">
+          <div className="sec-title">📜 MISSION <span>CERTIFICATES</span></div>
+          <div className="certs-grid">
+            {LANGUAGES.map(l => {
+              const done = (progress.completedRooms[l.slug] || []).length;
+              const total = challenges[l.slug]?.length || 1;
+              const isCertified = done >= total && total > 0;
+              
+              return (
+                <div className={`cert-card ${isCertified ? 'unlocked' : 'locked'}`} key={l.slug}>
+                  <div className="cert-seal">{isCertified ? '🏆' : '🔒'}</div>
+                  <div className="cert-lang">{l.name} Expert</div>
+                  <div className="cert-status">{isCertified ? 'COMPLETED' : `${Math.round((done/total)*100)}% COMPLETE`}</div>
+                  {isCertified && <button className="btn-out" style={{ marginTop: '1rem' }}>VIEW CERTIFICATE</button>}
+                </div>
+              );
+            })}
           </div>
         </div>
       )}
@@ -172,15 +283,13 @@ export default function Dashboard() {
             <div id="profAvatar" style={{ width: "88px", height: "106px", flexShrink: 0 }}>
               <Crewmate color={user.avatarColor || "#c51111"} size={88} />
             </div>
-            <div>
-              <div style={{ fontFamily: "'Press Start 2P'", fontSize: "1.1rem", color: "var(--cyan)", marginBottom: ".45rem" }} id="profName">
-                {user.username.toUpperCase()}
-              </div>
-              <div style={{ fontFamily: "'Share Tech Mono'", fontSize: ".82rem", color: "var(--grey)", marginBottom: ".22rem" }} id="profJoined">
-                Joined: {new Date(user.joined).toLocaleDateString()}
-              </div>
-              <div style={{ fontFamily: "'Share Tech Mono'", fontSize: ".86rem", color: "var(--yellow)" }} id="profLevel">
-                Level {progress.level}
+            <div className="prof-info">
+              <div className="prof-name">{user.username.toUpperCase()}</div>
+              <div className="prof-meta">Joined: {new Date(user.joined || Date.now()).toLocaleDateString()}</div>
+              <div className="prof-rank">Level {progress.level} • Master Architect</div>
+              <div className="prof-stats">
+                <div className="ps-item"><b>{progress.xp}</b> XP</div>
+                <div className="ps-item"><b>{progress.streak}</b> DAY STREAK</div>
               </div>
             </div>
           </div>
