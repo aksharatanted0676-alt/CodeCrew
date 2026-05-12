@@ -52,3 +52,4 @@ CodeCrew is an interactive, gamified 8-bit space-themed platform designed to mak
 
 ## 📜 License
 This project is open-source and available under the MIT License.
+# CodeCrew
