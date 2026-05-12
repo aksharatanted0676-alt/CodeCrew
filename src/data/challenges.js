@@ -116,7 +116,7 @@ export const challenges = {
       type: "code",
       starterCode: "System.out.println(",
       correctAnswer: "System.out.println('System Online')",
-      hints: ["Don't forget the semicolon if needed, but here just complete the call."],
+      hints: ["Don't forget the semicolon if needed."],
       xpReward: 100,
       difficulty: "Beginner",
       connections: []

@@ -33,6 +33,13 @@ export const mcqData = {
       { q: "What is a closure?", o: ["A function with access to its outer scope", "A way to close browser", "A private variable", "A callback"], a: "A function with access to its outer scope", e: "Closures allow access to outer variables after a function returns." }
     ]
   },
+  java: {
+    easy: [
+      { q: "Which keyword is used for a class?", o: ["struct", "class", "obj", "type"], a: "class", e: "Java uses 'class' keyword." }
+    ],
+    medium: [
+      { q: "What is inheritance?", o: ["Copying code", "Creating subclasses", "Loops", "Private data"], a: "Creating subclasses", e: "Inheritance allows one class to derive from another." }
+    ],
     hard: [
       { q: "What is JVM?", o: ["Java Variable Manager", "Java Virtual Machine", "Just Variable Machine", "None"], a: "Java Virtual Machine", e: "JVM executes Java bytecode." },
       { q: "Which class is the root of all classes in Java?", o: ["Object", "System", "Main", "Root"], a: "Object", e: "Every class in Java inherits from the Object class." },

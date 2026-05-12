@@ -5,6 +5,7 @@ import { getCurrentUser, upsertUser } from "../services/storage";
 import { useGame } from "../context/GameContext";
 import { challenges } from "../data/challenges";
 import { mcqData, flashcardData } from "../data/mcqData";
+import { pythonQuestions } from "../data/quizzes/python";
 import Crewmate from "../components/Crewmate";
 
 export default function Dashboard() {
@@ -22,13 +23,13 @@ export default function Dashboard() {
   }, [location.pathname]);
   
   // MCQ BATTLE STATE
-  const [mcqState, setMcqState] = useState("config"); 
+  const [mcqState, setMcqState] = useState("config"); // config, running, results, review
   const [mcqConfig, setMcqConfig] = useState({ lang: "python", diff: "easy", count: 10 });
   const [currentMCQIndex, setCurrentMCQIndex] = useState(0);
   const [mcqScore, setMcqScore] = useState(0);
   const [mcqStreak, setMcqStreak] = useState(0);
   const [mcqQuestions, setMcqQuestions] = useState([]);
-  const [mcqResults, setMcqResults] = useState([]); // Store user answers for review
+  const [mcqResults, setMcqResults] = useState([]); 
   const [selectedOpt, setSelectedOpt] = useState(null);
   const [isAnswered, setIsAnswered] = useState(false);
   const [mcqTimer, setMcqTimer] = useState(45);
@@ -42,7 +43,7 @@ export default function Dashboard() {
   // DAILY STATE
   const [dailyMCQ, setDailyMCQ] = useState(null);
   const [dailyAnswered, setDailyAnswered] = useState(false);
-  const [timeLeft, setTimeLeft] = useState("05:01:28");
+  const [timeLeft, setTimeLeft] = useState("23:59:59");
 
   // NOTE STATE
   const [noteTitle, setNoteTitle] = useState("");
@@ -61,7 +62,7 @@ export default function Dashboard() {
       timer = setInterval(() => {
         setMcqTimer(prev => prev - 1);
       }, 1000);
-    } else if (mcqTimer === 0 && !isAnswered) {
+    } else if (mcqTimer === 0 && !isAnswered && mcqState === "running") {
       handleMcqAnswer(null); // Time out
     }
     return () => clearInterval(timer);
@@ -69,13 +70,15 @@ export default function Dashboard() {
 
   useEffect(() => {
     if (!dailyMCQ) {
-      const langs = Object.keys(mcqData);
-      const randLang = langs[Math.floor(Math.random() * langs.length)];
-      const randDiff = ["easy", "medium"][Math.floor(Math.random() * 2)];
-      const qs = mcqData[randLang]?.[randDiff] || mcqData.python.easy;
-      setDailyMCQ(qs[Math.floor(Math.random() * qs.length)]);
+      const source = (mcqConfig.lang === "python" ? pythonQuestions : [])
+        .concat(mcqData[mcqConfig.lang]?.easy || [])
+        .concat(mcqData[mcqConfig.lang]?.medium || [])
+        .concat(mcqData[mcqConfig.lang]?.hard || []);
+      
+      const pool = source.length > 0 ? source : pythonQuestions;
+      setDailyMCQ(pool[Math.floor(Math.random() * pool.length)]);
     }
-  }, []);
+  }, [mcqConfig.lang, dailyMCQ]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -104,14 +107,36 @@ export default function Dashboard() {
   };
 
   const startBattle = () => {
-    const langKey = mcqConfig.lang;
-    const diffKey = mcqConfig.diff;
-    const available = mcqData[langKey]?.[diffKey] || [];
-    if (available.length === 0) {
-      alert(`No ${diffKey} questions available for ${langKey} yet!`);
+    // 1. Load questions based on config
+    let source = [];
+    if (mcqConfig.lang === "python") {
+      source = pythonQuestions;
+    } else {
+      // Fallback to legacy mcqData if other files not created yet
+      const legacy = mcqData[mcqConfig.lang]?.[mcqConfig.diff] || [];
+      source = legacy.map(q => ({
+        id: Math.random(),
+        question: q.q,
+        options: q.o,
+        answer: q.a,
+        explanation: q.e,
+        difficulty: mcqConfig.diff
+      }));
+    }
+
+    if (source.length === 0) {
+      alert("No questions found for this configuration!");
       return;
     }
-    const shuffled = [...available].sort(() => 0.5 - Math.random()).slice(0, mcqConfig.count);
+
+    // 2. Filter by difficulty if source is mixed
+    let filtered = source.filter(q => q.difficulty === mcqConfig.diff);
+    if (filtered.length === 0) filtered = source; // fallback
+
+    // 3. Shuffle and slice
+    const shuffled = [...filtered].sort(() => 0.5 - Math.random()).slice(0, mcqConfig.count);
+    
+    // 4. Update state
     setMcqQuestions(shuffled);
     setMcqResults([]);
     setCurrentMCQIndex(0);
@@ -119,8 +144,8 @@ export default function Dashboard() {
     setMcqStreak(0);
     setIsAnswered(false);
     setSelectedOpt(null);
-    setMcqTimer(45);
-    setMcqState("running");
+    setMcqTimer(mcqConfig.diff === 'hard' ? 30 : (mcqConfig.diff === 'medium' ? 45 : 60));
+    setMcqState("running"); // Switch to quiz mode
   };
 
   const handleMcqAnswer = (opt) => {
@@ -129,7 +154,7 @@ export default function Dashboard() {
     setIsAnswered(true);
     
     const currentQ = mcqQuestions[currentMCQIndex];
-    const isCorrect = opt === currentQ.a;
+    const isCorrect = opt === currentQ.answer;
     
     setMcqResults(prev => [...prev, { q: currentQ, userAns: opt, isCorrect }]);
 
@@ -148,7 +173,7 @@ export default function Dashboard() {
       setCurrentMCQIndex(prev => prev + 1);
       setIsAnswered(false);
       setSelectedOpt(null);
-      setMcqTimer(45);
+      setMcqTimer(mcqConfig.diff === 'hard' ? 30 : (mcqConfig.diff === 'medium' ? 45 : 60));
     } else {
       finishBattle();
     }
@@ -321,7 +346,7 @@ export default function Dashboard() {
                    <div className="brief-item-v3"><span>LANGUAGE</span><span>{LANGUAGES.find(l => l.slug === mcqConfig.lang)?.name}</span></div>
                    <div className="brief-item-v3"><span>DIFFICULTY</span><span className="diff-val">{mcqConfig.diff.toUpperCase()}</span></div>
                    <div className="brief-item-v3"><span>QUESTIONS</span><span>{mcqConfig.count}</span></div>
-                   <div className="brief-item-v3"><span>TIME / Q</span><span>45s</span></div>
+                   <div className="brief-item-v3"><span>TIME / Q</span><span>{mcqConfig.diff === 'hard' ? 30 : (mcqConfig.diff === 'medium' ? 45 : 60)}s</span></div>
                    <div className="brief-item-v3"><span>XP REWARD</span><span>UP TO {mcqConfig.count * (mcqConfig.diff === 'hard' ? 25 : (mcqConfig.diff === 'medium' ? 15 : 10))} XP</span></div>
                    <p className="brief-tip-v3">Tip: Win fast, learn faster. Aim for 80%+ to build momentum.</p>
                  </div>
@@ -347,10 +372,10 @@ export default function Dashboard() {
                </div>
                <div className="arena-body">
                  <div className="q-tag">{mcqConfig.lang.toUpperCase()} • {mcqConfig.diff.toUpperCase()}</div>
-                 <div className="q-text">{mcqQuestions[currentMCQIndex]?.q}</div>
+                 <div className="q-text">{mcqQuestions[currentMCQIndex]?.question}</div>
                  <div className="q-options">
-                   {mcqQuestions[currentMCQIndex]?.o.map((opt, i) => {
-                     const isCorrect = opt === mcqQuestions[currentMCQIndex].a;
+                   {mcqQuestions[currentMCQIndex]?.options.map((opt, i) => {
+                     const isCorrect = opt === mcqQuestions[currentMCQIndex].answer;
                      const isSelected = selectedOpt === opt;
                      let className = "opt-btn";
                      if (isAnswered) {
@@ -367,9 +392,8 @@ export default function Dashboard() {
                  {isAnswered && (
                    <div className="explanation-box">
                      <div className="exp-title">💡 EXPLANATION</div>
-                     <p>{mcqQuestions[currentMCQIndex]?.e}</p>
+                     <p>{mcqQuestions[currentMCQIndex]?.explanation}</p>
                      <div className="arena-footer">
-                        {currentMCQIndex > 0 && <button className="btn-out" onClick={() => { setCurrentMCQIndex(prev => prev - 1); setIsAnswered(true); setSelectedOpt(mcqResults[currentMCQIndex-1].userAns); }}>← PREV</button>}
                         <button className="btn-p" onClick={nextMCQ}>{currentMCQIndex + 1 === mcqQuestions.length ? 'FINISH BATTLE' : 'NEXT QUESTION →'}</button>
                      </div>
                    </div>
@@ -405,10 +429,10 @@ export default function Dashboard() {
                <div className="review-list">
                  {mcqResults.map((res, i) => (
                    <div className={`review-card ${res.isCorrect ? 'correct' : 'wrong'}`} key={i}>
-                     <div className="rev-q">Q{i+1}: {res.q.q}</div>
+                     <div className="rev-q">Q{i+1}: {res.q.question}</div>
                      <div className="rev-ans">Your Answer: <span className={res.isCorrect ? 'green' : 'red'}>{res.userAns || "Time Out"}</span></div>
-                     {!res.isCorrect && <div className="rev-correct">Correct: <span className="green">{res.q.a}</span></div>}
-                     <div className="rev-exp">{res.q.e}</div>
+                     {!res.isCorrect && <div className="rev-correct">Correct: <span className="green">{res.q.answer}</span></div>}
+                     <div className="rev-exp">{res.q.explanation}</div>
                    </div>
                  ))}
                </div>
@@ -439,13 +463,21 @@ export default function Dashboard() {
              <div className={`fc-card-main ${fcFlipped ? 'flipped' : ''}`} onClick={() => setFcFlipped(!fcFlipped)}>
                 <div className="fc-side fc-front">
                    <div className="fc-content">
-                      <div className="fc-q-text">{flashcardData[fcLang]?.[fcIndex]?.q || "Loading..."}</div>
+                      <div className="fc-q-text">
+                        {flashcardData[fcLang] && flashcardData[fcLang].length > 0 
+                          ? flashcardData[fcLang][fcIndex]?.q 
+                          : "No cards available for this language."}
+                      </div>
                       <div className="fc-sub-hint">👆 Click to reveal answer</div>
                    </div>
                 </div>
                 <div className="fc-side fc-back">
                    <div className="fc-content">
-                      <div className="fc-a-text">{flashcardData[fcLang]?.[fcIndex]?.a || "Loading..."}</div>
+                      <div className="fc-a-text">
+                        {flashcardData[fcLang] && flashcardData[fcLang].length > 0 
+                          ? flashcardData[fcLang][fcIndex]?.a 
+                          : "Explore more to unlock content!"}
+                      </div>
                       <div className="fc-sub-hint">👆 Click to see question</div>
                    </div>
                 </div>
@@ -479,11 +511,11 @@ export default function Dashboard() {
              </div>
              {dailyMCQ && (
                <div className="daily-v3-body">
-                  <div className="daily-v3-q">{dailyMCQ.q}</div>
+                  <div className="daily-v3-q">{dailyMCQ.question || dailyMCQ.q}</div>
                   <div className="daily-v3-opts">
-                     {dailyMCQ.o.map((opt, i) => {
+                     {(dailyMCQ.options || dailyMCQ.o)?.map((opt, i) => {
                        const letters = ["A", "B", "C", "D"];
-                       const isCorrect = opt === dailyMCQ.a;
+                       const isCorrect = opt === (dailyMCQ.answer || dailyMCQ.a);
                        const isSelected = selectedOpt === opt;
                        let className = "v3-opt-btn";
                        if (dailyAnswered) {
@@ -491,7 +523,7 @@ export default function Dashboard() {
                          else if (isSelected) className += " wrong";
                        }
                        return (
-                         <button key={i} className={className} onClick={() => { if (dailyAnswered) return; setDailyAnswered(true); setSelectedOpt(opt); if (opt === dailyMCQ.a) { playSound("correct"); addXP(50); } else { playSound("wrong"); } }}>
+                         <button key={i} className={className} onClick={() => { if (dailyAnswered) return; setDailyAnswered(true); setSelectedOpt(opt); if (opt === (dailyMCQ.answer || dailyMCQ.a)) { playSound("correct"); addXP(50); } else { playSound("wrong"); } }}>
                            <span className="v3-opt-letter">{letters[i]}.</span> {opt}
                          </button>
                        );
