@@ -241,12 +241,6 @@ function doLogin() {
     }
 }
 
-// ── Check if already logged in ──
-// When user explicitly clicks Login or Sign Up from the landing page,
-// we always want to show the auth / onboarding experience instead of
-// silently jumping to the dashboard, even if they are already logged in.
-// If you ever need auto-redirect (e.g. from a bare auth link), you can
-// opt-in by adding ?autoredirect=1 to the URL.
 if (localStorage.getItem('cc_current_user') && params.get('autoredirect') === '1' && !params.get('logout')) {
     window.location.href = 'dashboard.html';
 }
