@@ -2399,242 +2399,242 @@ body {
     border-color: rgba(249, 194, 46, 0.5);
 }
 
-/* --- NEW DASHBOARD SECTION STYLES --- */
+/* --- ADVANCED DASHBOARD SECTION STYLES --- */
 
-/* MCQ Arena */
-.arena-container {
-    padding: 2rem;
-    background: var(--panel2);
-    border: 1px solid var(--border);
-}
-
-.arena-header {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 2rem;
-}
-
-.arena-stat {
-    font-family: 'Press Start 2P';
-    font-size: 0.6rem;
-    color: var(--cyan);
-}
-
-.arena-question {
-    text-align: center;
-    margin-bottom: 2rem;
-}
-
-.q-tag {
-    font-family: 'Share Tech Mono';
-    font-size: 0.8rem;
-    color: var(--grey);
-    margin-bottom: 0.5rem;
-}
-
-.q-text {
-    font-size: 1.2rem;
-    color: var(--text);
-    margin-bottom: 2rem;
-}
-
-.q-options {
+/* MCQ Battle Layout (Refined) */
+.mcq-battle-layout {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
+    grid-template-columns: 1fr 320px;
+    gap: 2rem;
 }
 
-.opt-btn {
-    padding: 1rem;
-    background: rgba(255, 255, 255, 0.05);
+.mcq-config-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.cfg-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 2.5rem !important;
+}
+
+.cfg-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.cfg-label {
+    font-family: 'Press Start 2P';
+    font-size: 0.5rem;
+    color: var(--grey);
+    letter-spacing: 0.1em;
+}
+
+.num-row {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.num-chip {
+    padding: 0.6rem 1rem;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 6px;
+    background: transparent;
     color: var(--text);
     font-family: 'Share Tech Mono';
     cursor: pointer;
     transition: all 0.2s;
 }
 
-.opt-btn:hover {
-    border-color: var(--cyan);
-    background: rgba(0, 180, 216, 0.1);
-}
-
-/* Flashcards */
-.flashcard-container {
-    max-width: 500px;
-    margin: 2rem auto;
-}
-
-.flashcard {
-    height: 300px;
-    background: var(--panel2);
-    border: 1px solid var(--cyan);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 2rem;
-    cursor: pointer;
-    transition: transform 0.6s;
-    transform-style: preserve-3d;
-    box-shadow: 0 0 20px var(--glow);
-}
-
-.fc-icon { font-size: 3rem; margin-bottom: 1rem; }
-.fc-text { font-size: 1.2rem; font-family: 'Share Tech Mono'; }
-.fc-hint { margin-top: 2rem; font-size: 0.7rem; color: var(--grey); text-transform: uppercase; }
-
-.fc-controls {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    margin-top: 2rem;
-}
-
-/* Daily Mission */
-.daily-mission-box {
-    position: relative;
-    padding: 3rem 2rem;
-    text-align: center;
-}
-
-.daily-status-badge {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    font-family: 'Press Start 2P';
-    font-size: 0.4rem;
-    padding: 0.4rem 0.8rem;
-    background: var(--green);
+.num-chip.active {
+    background: var(--cyan);
     color: #000;
-    border-radius: 4px;
+    border-color: var(--cyan);
+    box-shadow: 0 0 15px var(--glow);
 }
 
-.daily-icon { font-size: 4rem; margin-bottom: 1rem; }
-.daily-q-title { font-family: 'Orbitron'; color: var(--cyan); margin-bottom: 1rem; }
-.daily-q-desc { font-family: 'Share Tech Mono'; color: var(--grey); margin-bottom: 2rem; }
-.daily-input {
-    width: 100%;
-    min-height: 120px;
-    background: #0a0a0f;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1rem;
-    color: var(--text);
-    font-family: 'Share Tech Mono';
-    margin-bottom: 1.5rem;
+.briefing-card {
+    background: linear-gradient(135deg, rgba(0, 180, 216, 0.03), transparent);
 }
 
-/* Notes Layout */
-.notes-layout {
-    display: grid;
-    grid-template-columns: 260px 1fr;
-    gap: 1rem;
-    height: 500px;
-    background: var(--panel);
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-}
-
-.notes-sidebar {
-    background: rgba(255, 255, 255, 0.02);
-    border-right: 1px solid var(--border);
-    overflow-y: auto;
-}
-
-.note-card {
-    padding: 1rem;
-    border-bottom: 1px solid var(--border);
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.note-card:hover { background: rgba(0, 180, 216, 0.05); }
-.nc-title { font-family: 'Share Tech Mono'; font-size: 0.9rem; color: var(--cyan); }
-.nc-date { font-size: 0.7rem; color: var(--grey); margin-top: 0.3rem; }
-
-.note-editor-main {
+.brief-row {
     display: flex;
-    flex-direction: column;
-    padding: 1rem;
-}
-
-.note-input-title {
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid var(--border);
+    justify-content: space-between;
     padding: 1rem 0;
-    font-family: 'Press Start 2P';
-    font-size: 0.7rem;
-    color: var(--text);
-    margin-bottom: 1rem;
-    outline: none;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    font-family: 'Share Tech Mono';
+    font-size: 0.9rem;
+    color: var(--grey);
 }
 
-.note-input-body {
-    background: transparent;
-    border: none;
-    flex: 1;
+.brief-row span:last-child {
+    color: var(--text);
+    font-weight: bold;
+}
+
+.diff-easy { color: var(--green); }
+.diff-medium { color: var(--yellow); }
+.diff-hard { color: var(--red); }
+
+.mission-tips {
+    padding: 1.5rem !important;
+}
+
+.mcq-tip-list {
+    list-style: none;
+    margin-top: 1rem;
+    padding: 0;
+}
+
+.mcq-tip-list li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.8rem;
+    font-family: 'Share Tech Mono';
+    font-size: 0.9rem;
+    color: var(--grey);
+    line-height: 1.5;
+}
+
+.mcq-tip-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+    font-weight: bold;
+}
+
+.battle-snapshot {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.snap-card {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.snap-val {
+    font-family: 'Press Start 2P';
+    font-size: 1.2rem;
+    color: var(--cyan);
+    margin-bottom: 0.5rem;
+}
+
+.snap-lbl {
+    font-family: 'Share Tech Mono';
+    font-size: 0.7rem;
+    color: var(--grey);
+    text-transform: uppercase;
+}
+
+/* MCQ Arena */
+.mcq-arena {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    animation: slideUp 0.4s ease;
+}
+
+.explanation-box {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: rgba(0, 180, 216, 0.05);
+    border-left: 4px solid var(--cyan);
+    border-radius: 8px;
+    animation: fadeIn 0.3s ease;
+}
+
+.explanation-box p {
     font-family: 'Share Tech Mono';
     font-size: 1rem;
     color: var(--text);
-    resize: none;
-    outline: none;
     line-height: 1.6;
+    margin-bottom: 1.5rem;
 }
 
-/* Certifications */
-.certs-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 1.5rem;
+/* Flashcards (Refined) */
+.flashcard-container {
+    perspective: 1000px;
+    max-width: 600px;
+    margin: 3rem auto;
 }
 
-.cert-card {
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 2rem;
-    text-align: center;
+.flashcard {
     position: relative;
-    transition: all 0.3s;
+    width: 100%;
+    height: 350px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.cert-card.unlocked {
-    border-color: var(--yellow);
-    box-shadow: 0 0 20px rgba(249, 194, 46, 0.2);
+.flashcard.flipped {
+    transform: rotateY(180deg);
 }
 
-.cert-card.locked { opacity: 0.6; grayscale: 1; }
-
-.cert-seal { font-size: 3rem; margin-bottom: 1rem; }
-.cert-lang { font-family: 'Orbitron'; font-size: 1rem; color: var(--text); margin-bottom: 0.5rem; }
-.cert-status { font-family: 'Share Tech Mono'; font-size: 0.8rem; color: var(--grey); }
-
-/* Profile Info */
-.prof-hero {
+.fc-front, .fc-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
     display: flex;
-    gap: 2rem;
-    background: var(--panel2);
-    padding: 2.5rem;
-    border-radius: 16px;
-    border: 1px solid var(--border);
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    border-radius: 20px;
+    border: 1px solid var(--cyan);
+    background: var(--panel2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
-.prof-name { font-family: 'Press Start 2P'; font-size: 1.4rem; color: var(--cyan); margin-bottom: 0.5rem; }
-.prof-meta { font-family: 'Share Tech Mono'; color: var(--grey); margin-bottom: 0.5rem; }
-.prof-rank { font-family: 'Orbitron'; color: var(--yellow); margin-bottom: 1.5rem; }
-.prof-stats { display: flex; gap: 2rem; }
-.ps-item { font-family: 'Share Tech Mono'; font-size: 1.1rem; }
-.ps-item b { color: var(--cyan); }
+.fc-back {
+    transform: rotateY(180deg);
+    border-color: var(--green);
+}
 
-@media (max-width: 768px) {
-    .prof-hero { flex-direction: column; text-align: center; }
-    .prof-stats { justify-content: center; }
-    .notes-layout { grid-template-columns: 1fr; }
-    .notes-sidebar { display: none; }
+.fc-counter {
+    font-family: 'Press Start 2P';
+    font-size: 0.6rem;
+    color: var(--grey);
+}
+
+/* Daily Streak Header */
+.daily-streak-header {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+}
+
+.streak-big {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: rgba(249, 194, 46, 0.05);
+    padding: 1.5rem 3rem;
+    border-radius: 100px;
+    border: 1px solid var(--yellow);
+    box-shadow: 0 0 30px rgba(249, 194, 46, 0.1);
+}
+
+.streak-big .s-icon { font-size: 3rem; }
+.streak-big .s-num { font-family: 'Press Start 2P'; font-size: 2.5rem; color: var(--yellow); }
+.streak-big .s-label { font-family: 'Orbitron'; font-size: 0.8rem; color: var(--grey); letter-spacing: 2px; }
+
+@media (max-width: 920px) {
+    .mcq-battle-layout { grid-template-columns: 1fr; }
+    .mcq-side { order: -1; }
 }
