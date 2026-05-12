@@ -14,9 +14,11 @@ export default function Dashboard() {
   const [user, setUser] = useState(() => getCurrentUser());
   
   const activePage = useMemo(() => {
-    const path = location.pathname.split("/")[1];
     const validPages = ["mcq", "levels", "flashcards", "daily", "notes", "certs", "profile"];
-    return validPages.includes(path) ? path : "dashboard";
+    const path = location.pathname.split("/")[1];
+    if (validPages.includes(path)) return path;
+    if (path === "dashboard") return "dashboard";
+    return "dashboard";
   }, [location.pathname]);
   
   // MCQ BATTLE STATE

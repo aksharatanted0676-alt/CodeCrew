@@ -31,7 +31,7 @@ export default function MainLayout() {
       sidebar={
         <Sidebar
           user={{ ...user, xp: progress.xp, level: progress.level, streak: progress.streak }}
-          activeKey={location.pathname.includes("dashboard") ? "dashboard" : ""}
+          activeKey={location.pathname.split("/")[1] || "dashboard"}
           onSelect={(key) => navigate(`/${key}`)}
           onLogout={() => {
             clearCurrentUser();
