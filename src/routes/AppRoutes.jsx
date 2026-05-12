@@ -1,0 +1,34 @@
+import { Navigate, Route, Routes } from "react-router-dom";
+import HomePage from "../pages/HomePage";
+import AuthPage from "../pages/AuthPage";
+import Dashboard from "../pages/Dashboard";
+import LevelMapPage from "../pages/LevelMapPage";
+import MainLayout from "../layouts/MainLayout";
+import { getCurrentUserName } from "../services/storage";
+
+function PrivateRoute({ children }) {
+  return getCurrentUserName() ? children : <Navigate to="/auth" replace />;
+}
+
+export default function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/auth" element={<AuthPage />} />
+      
+      <Route
+        element={
+          <PrivateRoute>
+            <MainLayout />
+          </PrivateRoute>
+        }
+      >
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/levels/:language" element={<LevelMapPage />} />
+        <Route path="/profile" element={<Dashboard />} />
+      </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}

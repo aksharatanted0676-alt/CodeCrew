@@ -1,0 +1,75 @@
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 14px var(--glow);
+}
+
+.theme-toggle-icon {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.language-card-btn {
+  text-align: center;
+  cursor: pointer;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.language-card-btn:hover {
+  transform: translateY(-4px);
+  border-color: var(--cyan);
+  box-shadow: 0 8px 20px var(--glow);
+}
+
+.language-card-btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.language-card-meta {
+  margin-top: 0.35rem;
+  color: var(--grey);
+  font-family: "Share Tech Mono";
+  font-size: 0.72rem;
+}
+
+.main,
+.topbar,
+.sidebar,
+.card-box,
+.lang-card,
+.stat-card,
+.nav-btn,
+.btn-p,
+.btn-out {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+@media (max-width: 920px) {
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    position: relative;
+  }
+
+  .topbar {
+    left: 0;
+    top: auto;
+    position: relative;
+  }
+
+  .main {
+    margin-left: 0;
+    padding-top: 0;
+  }
+}
